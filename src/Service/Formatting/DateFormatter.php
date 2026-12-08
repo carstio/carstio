@@ -73,7 +73,11 @@ final class DateFormatter
         return $value !== null && $value !== '' ? $value : RegionalDefaults::TIME_FORMAT;
     }
 
-    private function inDisplayTimezone(\DateTimeInterface $value): \DateTimeImmutable
+    /**
+     * The timezone dates are shown in: the one from the regional settings,
+     * or the default when that is empty or no longer known to PHP.
+     */
+    public function timezone(): \DateTimeZone
     {
         $tz = $this->settings->getString(
             SettingsRegistry::SECTION_REGIONAL,
@@ -82,15 +86,18 @@ final class DateFormatter
         $tz = $tz !== null && $tz !== '' ? $tz : RegionalDefaults::TIMEZONE;
 
         try {
-            $timezone = new \DateTimeZone($tz);
+            return new \DateTimeZone($tz);
         } catch (\Exception) {
-            $timezone = new \DateTimeZone(RegionalDefaults::TIMEZONE);
+            return new \DateTimeZone(RegionalDefaults::TIMEZONE);
         }
+    }
 
+    private function inDisplayTimezone(\DateTimeInterface $value): \DateTimeImmutable
+    {
         $immutable = $value instanceof \DateTimeImmutable
             ? $value
             : \DateTimeImmutable::createFromInterface($value);
 
-        return $immutable->setTimezone($timezone);
+        return $immutable->setTimezone($this->timezone());
     }
 }

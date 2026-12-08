@@ -7,6 +7,25 @@ version (a version is a `vX.Y.Z` git tag). The format follows
 minor version (0.x) may contain changes that need attention when upgrading:
 they are listed under "Upgrading" in each section.
 
+## [Unreleased]
+
+### Added
+
+- **Data export.** Settings → Data export lets an administrator download
+  everything the workshop has entered as one ZIP archive, to keep or to
+  take to other software: a CSV file for each kind of record (clients,
+  their companies and cars, parts, offers and work orders with their lines,
+  payments, users), the uploaded files under the names they were uploaded
+  with, and a README describing the columns. The CSV files can be written
+  comma-separated with a decimal point, or semicolon-separated with a
+  decimal comma for spreadsheets set to most European languages. Settings
+  and passwords are not exported.
+
+### Upgrading
+
+- The PHP `zip` extension is now required (`composer install` checks it).
+  The Docker image already has it.
+
 ## [0.2.0] - 2026-11-15
 
 PostgreSQL support, password reset by email, a round of security hardening,
@@ -155,5 +174,6 @@ MariaDB or MySQL.
 - Docker setup for local use (MariaDB, PHP-FPM, Caddy, Mailpit) and a
   PHPUnit test suite that runs against a real database.
 
+[Unreleased]: https://github.com/carstio/carstio/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/carstio/carstio/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/carstio/carstio/releases/tag/v0.1.0

@@ -1,0 +1,71 @@
+{#
+  Settings -> Data export: what the archive contains right now, the two
+  choices, and the button that downloads it.
+  Variables: form, row_counts (file name => rows), files ({count, bytes}).
+#}
+{% extends 'settings/_layout.html.twig' %}
+{% import '_macros/icon.html.twig' as icon %}
+
+{% block settings_content %}
+    {% set size = files.bytes >= 1073741824 ? (files.bytes / 1073741824)|number_format(1) ~ ' GB'
+        : (files.bytes >= 1048576 ? (files.bytes / 1048576)|number_format(1) ~ ' MB' : (files.bytes / 1024)|round(0, 'ceil') ~ ' KB') %}
+    {% set files_parameters = {'%count%': files.count, '%size%': size} %}
+
+    <div class="section-card">
+        <div class="section-card-header">
+            <h2 class="section-card-title">{{ 'settings.export.group.contents'|trans }}</h2>
+        </div>
+        <div class="form-section">
+            <p class="form-section-help">{{ 'settings.export.intro'|trans }}</p>
+        </div>
+        <div class="table-responsive">
+            <table class="data-table table mb-0" data-export-contents>
+                <thead>
+                    <tr>
+                        <th>{{ 'settings.export.column.file'|trans }}</th>
+                        <th>{{ 'settings.export.column.contents'|trans }}</th>
+                        <th class="col-numeric">{{ 'settings.export.column.rows'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, rows in row_counts %}
+                        <tr data-export-file="{{ name }}">
+                            <td class="col-mono">{{ name }}.csv</td>
+                            <td>{{ ('settings.export.table.' ~ name)|trans }}</td>
+                            <td class="col-numeric">{{ rows }}</td>
+                        </tr>
+                    {% endfor %}
+                    <tr data-export-file="files">
+                        <td class="col-mono">files/</td>
+                        <td>{{ 'settings.export.table.files'|trans }}</td>
+                        <td class="col-numeric text-nowrap">{{ 'settings.export.files_summary'|trans(files_parameters) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="form-section">
+            <p class="form-section-help mb-0">{{ 'settings.export.not_included'|trans }}</p>
+        </div>
+    </div>
+
+    {# The answer is a file, not a page: a plain form submission, without Turbo. #}
+    {{ form_start(form, {attr: {'data-turbo': 'false'}}) }}
+        <div class="section-card">
+            <div class="section-card-header">
+                <h2 class="section-card-title">{{ 'settings.export.group.options'|trans }}</h2>
+            </div>
+            <div class="form-section">
+                {{ form_row(form.dialect) }}
+                {{ form_row(form.includeFiles, {
+                    label_translation_parameters: files_parameters,
+                    help: 'settings.export.help.include_files'
+                }) }}
+            </div>
+            {# On a phone the note goes above the button instead of squeezing beside it. #}
+            <div class="form-footer flex-column flex-sm-row align-items-stretch align-items-sm-center">
+                <span class="text-muted small me-sm-auto">{{ 'settings.export.help.duration'|trans }}</span>
+                <button type="submit" class="btn btn-primary text-nowrap flex-shrink-0">{{ icon.render('download') }}<span>{{ 'settings.export.action.download'|trans }}</span></button>
+            </div>
+        </div>
+    {{ form_end(form) }}
+{% endblock %}

@@ -548,6 +548,9 @@ settings:
         email:
             title: Correo / SMTP
             description: Credenciales del servidor de correo saliente. El envío se añadirá más adelante.
+        export:
+            title: "Exportación de datos"
+            description: "Descargue todo lo que su taller ha introducido, para conservarlo o usarlo en otro lugar."
     company:
         group:
             identity: Identidad
@@ -661,6 +664,41 @@ settings:
             from_email_invalid: Introduzca un correo de remitente válido.
 
 # Statistics
+    export:
+        group:
+            contents: "Qué obtiene"
+            options: "Opciones"
+        intro: "Un archivo ZIP con un fichero CSV por cada tipo de registro, los archivos que ha subido y un README que los explica. El CSV se abre en cualquier hoja de cálculo y puede importarse en otros programas. Los datos son suyos: úselos como necesite."
+        column:
+            file: "Archivo"
+            contents: "Contenido"
+            rows: "Filas"
+        table:
+            clients: "Sus clientes"
+            companies: "Las empresas de sus clientes"
+            cars: "Los vehículos de sus clientes"
+            parts: "Su catálogo de piezas"
+            offers: "Presupuestos"
+            offer_items: "Las líneas de los presupuestos"
+            work_orders: "Órdenes de trabajo"
+            work_order_items: "Las líneas de las órdenes de trabajo"
+            payments: "Pagos"
+            users: "Los usuarios del taller, sin contraseñas"
+            attachments: "La lista de archivos subidos"
+            files: "Los propios archivos subidos"
+        files_summary: "%count% archivo, %size%|%count% archivos, %size%"
+        not_included: "Los ajustes y las contraseñas no forman parte de la exportación."
+        field:
+            dialect: "Formato de los ficheros CSV"
+            include_files: "Incluir los archivos subidos (%count% archivo, %size%)|Incluir los archivos subidos (%count% archivos, %size%)"
+        dialect:
+            standard: "Coma entre columnas, punto decimal (1234.50): para importar en otros programas"
+            spreadsheet: "Punto y coma entre columnas, coma decimal (1234,50): se abre directamente en Excel o LibreOffice en la mayoría de los idiomas europeos"
+        help:
+            include_files: "Sin ellos la exportación es pequeña y rápida. La lista de archivos se incluye en ambos casos."
+            duration: "Preparar el archivo puede tardar cuando hay muchos archivos subidos. La descarga empieza sola."
+        action:
+            download: "Descargar exportación"
 statistics:
     title: Estadísticas
     heading: Estadísticas

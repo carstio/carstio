@@ -4,7 +4,13 @@ namespace App\Controller;
 
 use App\Entity\Settings\RegionalDefaults;
 use App\Enum\MileageUnit;
+use App\Form\Settings\DataExportType;
 use App\Form\Settings\SettingsSectionType;
+use App\Service\Export\AttachmentExporter;
+use App\Service\Export\CsvDialect;
+use App\Service\Export\DataExporter;
+use App\Service\Export\DataExportOptions;
+use App\Service\Formatting\DateFormatter;
 use App\Service\Settings\LogoUploader;
 use App\Service\Settings\SettingsManager;
 use App\Service\Settings\SettingsProvider;
@@ -208,6 +214,36 @@ final class SettingsController extends AbstractController
             'form' => $form,
             'has_password' => $provider->isSet($section, SettingsRegistry::KEY_SMTP_PASSWORD),
             'active_section' => 'email',
+        ]);
+    }
+
+    /**
+     * Not a setting, but where an administrator looks for it: download
+     * everything the workshop has entered, to keep or to take elsewhere.
+     */
+    #[Route('/export', name: 'app_settings_export', methods: ['GET', 'POST'])]
+    public function export(Request $request, DataExporter $exporter, AttachmentExporter $attachments, DateFormatter $dates): Response
+    {
+        $options = new DataExportOptions(CsvDialect::forLocale($request->getLocale()));
+        $form = $this->createForm(DataExportType::class, $options);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Many uploaded files take longer to pack than a page is allowed to take.
+            set_time_limit(0);
+
+            $name = sprintf('carstio-export-%s.zip', (new \DateTimeImmutable('now', $dates->timezone()))->format('Y-m-d-Hi'));
+            $response = $this->file($exporter->export($options), $name)->deleteFileAfterSend(true);
+            $response->headers->set('Cache-Control', 'no-store, private');
+
+            return $response;
+        }
+
+        return $this->render('settings/export.html.twig', [
+            'form' => $form,
+            'row_counts' => $exporter->rowCounts(),
+            'files' => $attachments->totals(),
+            'active_section' => 'export',
         ]);
     }
 

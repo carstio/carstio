@@ -548,6 +548,9 @@ settings:
         email:
             title: E-Mail / SMTP
             description: Zugangsdaten für ausgehenden Mailserver. Versand wird später ergänzt.
+        export:
+            title: "Datenexport"
+            description: "Laden Sie alles herunter, was Ihre Werkstatt erfasst hat, zum Aufbewahren oder zur Verwendung an anderer Stelle."
     company:
         group:
             identity: Identität
@@ -661,6 +664,41 @@ settings:
             from_email_invalid: Bitte eine gültige Absender-E-Mail-Adresse eingeben.
 
 # Statistics
+    export:
+        group:
+            contents: "Was Sie erhalten"
+            options: "Optionen"
+        intro: "Ein ZIP-Archiv mit einer CSV-Datei für jede Art von Datensatz, den von Ihnen hochgeladenen Dateien und einer README-Datei, die sie erklärt. CSV lässt sich in jeder Tabellenkalkulation öffnen und in andere Software importieren. Die Daten gehören Ihnen: Verwenden Sie sie, wie Sie es brauchen."
+        column:
+            file: "Datei"
+            contents: "Inhalt"
+            rows: "Zeilen"
+        table:
+            clients: "Ihre Kunden"
+            companies: "Die Firmen Ihrer Kunden"
+            cars: "Die Fahrzeuge Ihrer Kunden"
+            parts: "Ihr Teilekatalog"
+            offers: "Angebote"
+            offer_items: "Die Positionen der Angebote"
+            work_orders: "Werkstattaufträge"
+            work_order_items: "Die Positionen der Werkstattaufträge"
+            payments: "Zahlungen"
+            users: "Die Benutzer der Werkstatt, ohne Passwörter"
+            attachments: "Die Liste der hochgeladenen Dateien"
+            files: "Die hochgeladenen Dateien selbst"
+        files_summary: "%count% Datei, %size%|%count% Dateien, %size%"
+        not_included: "Einstellungen und Passwörter sind nicht Teil des Exports."
+        field:
+            dialect: "Format der CSV-Dateien"
+            include_files: "Hochgeladene Dateien einschließen (%count% Datei, %size%)|Hochgeladene Dateien einschließen (%count% Dateien, %size%)"
+        dialect:
+            standard: "Komma zwischen den Spalten, Dezimalpunkt (1234.50): für den Import in andere Software"
+            spreadsheet: "Semikolon zwischen den Spalten, Dezimalkomma (1234,50): öffnet sich direkt in Excel oder LibreOffice in den meisten europäischen Sprachen"
+        help:
+            include_files: "Ohne sie ist der Export klein und schnell. Die Liste der Dateien ist in jedem Fall enthalten."
+            duration: "Bei vielen hochgeladenen Dateien kann das Erstellen des Archivs eine Weile dauern. Der Download startet von selbst."
+        action:
+            download: "Export herunterladen"
 statistics:
     title: Statistiken
     heading: Statistiken

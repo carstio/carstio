@@ -16,6 +16,7 @@
         "ext-mbstring": "*",
         "ext-pdo": "*",
         "ext-sodium": "*",
+        "ext-zip": "*",
         "doctrine/dbal": "^4.5.1",
         "doctrine/doctrine-bundle": "^3.4.1",
         "doctrine/doctrine-migrations-bundle": "^4.0.1",

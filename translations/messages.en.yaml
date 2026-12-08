@@ -549,6 +549,9 @@ settings:
         email:
             title: Email / SMTP
             description: Outgoing mail server credentials. Sending is added later.
+        export:
+            title: "Data export"
+            description: "Download everything your workshop has entered, to keep or to use elsewhere."
     company:
         group:
             identity: Identity
@@ -662,6 +665,41 @@ settings:
             from_email_invalid: Please enter a valid sender email address.
 
 # Statistics
+    export:
+        group:
+            contents: "What you get"
+            options: "Options"
+        intro: "One ZIP archive with a CSV file for each kind of record, the files you uploaded and a README that explains them. CSV opens in any spreadsheet and can be imported into other software. The data is yours: use it however you need."
+        column:
+            file: "File"
+            contents: "Contents"
+            rows: "Rows"
+        table:
+            clients: "Your clients"
+            companies: "The companies of your clients"
+            cars: "The cars of your clients"
+            parts: "Your parts catalogue"
+            offers: "Offers"
+            offer_items: "The lines of the offers"
+            work_orders: "Work orders"
+            work_order_items: "The lines of the work orders"
+            payments: "Payments"
+            users: "The users of the workshop, without passwords"
+            attachments: "The list of uploaded files"
+            files: "The uploaded files themselves"
+        files_summary: "%count% file, %size%|%count% files, %size%"
+        not_included: "Settings and passwords are not part of the export."
+        field:
+            dialect: "Format of the CSV files"
+            include_files: "Include the uploaded files (%count% file, %size%)|Include the uploaded files (%count% files, %size%)"
+        dialect:
+            standard: "Comma between columns, decimal point (1234.50): for importing into other software"
+            spreadsheet: "Semicolon between columns, decimal comma (1234,50): opens directly in Excel or LibreOffice set to most European languages"
+        help:
+            include_files: "Without them the export is small and quick. The list of files is included either way."
+            duration: "Preparing the archive can take a while when there are many uploaded files. The download starts by itself."
+        action:
+            download: "Download export"
 statistics:
     title: Statistics
     heading: Statistics

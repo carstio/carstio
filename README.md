@@ -8,7 +8,7 @@ Carstio is a server-rendered Symfony application built for the day-to-day operat
 
 - **Free and open source.** No paywalls, no limited "free tier", no upsell - every feature is in the same MIT-licensed codebase.
 - **Self-hostable.** Run it on a small VPS, in your shop's office machine, or anywhere PHP and MariaDB/MySQL or PostgreSQL run. No SaaS account required.
-- **Your data stays yours.** No vendor lock-in. The database, the uploads, the PDFs - everything lives where you put it.
+- **Your data stays yours.** No vendor lock-in. The database, the uploads, the PDFs - everything lives where you put it, and an administrator can download all of it as CSV files at any time.
 - **Built for real workshop work.** Clients, cars, offers, work orders, parts, payments and PDFs out of the box; no abstract "modules" you have to wire together.
 - **Boring, predictable stack.** Symfony, Twig, Bootstrap, server-rendered HTML enhanced with Stimulus and Turbo. Easy to read, easy to extend, easy to deploy.
 
@@ -37,6 +37,7 @@ Carstio is a server-rendered Symfony application built for the day-to-day operat
 - **Calendar** - month-view dashboard calendar of scheduled work orders (locally bundled FullCalendar).
 - **Statistics** (admin only) - revenue and parts-margin KPIs, revenue chart over time, work orders / offers by status, payments by method, top clients, mechanic workload, top profitable parts. All charts render with Chart.js and a server-built data payload.
 - **Attachments** - upload PDFs, images and MP4 to a work order. Files are stored **outside** the public web root and only served through authenticated routes; allow-list of MIME types.
+- **Data export** (admin only) - Settings → Data export downloads everything the workshop has entered as one ZIP archive: a CSV file per kind of record (clients, companies, cars, parts, offers and work orders with their lines, payments, users), the uploaded files under their original names, and a README that explains the columns. Comma- or semicolon-separated, to suit other software or a European spreadsheet. Settings and passwords are left out.
 - **Localization** - five UI locales: English, Bulgarian, German, Spanish, French. Locale is resolved from the user profile, the session, then the Settings default.
 - **Global search** - header search across clients, cars and companies with a debounced JSON autocomplete.
 - **Audit-friendly deletes** - foreign-key violations are converted to a friendly "this record cannot be deleted" flash instead of a 500.
@@ -190,6 +191,7 @@ The application currency on every offer and work order is **snapshotted at creat
 - Set `TRUSTED_HOSTS` to your host name (a regular expression, for example `'^workshop\.example\.com$'`) unless the web server already refuses other host names. The link in a password reset email is built from the host name of the request.
 - Configure Settings → Email. Without it the "Forgot your password?" page explains that resetting by email is not available, and only an administrator can set a new password for a user.
 - Keep `var/storage/attachments` and `public/uploads` on persistent storage and in your backups, together with the database.
+- A data export (Settings → Data export) needs free disk space in `var/export` for about the size of the uploaded files while it is being prepared.
 
 ## Architecture overview
 
@@ -220,6 +222,7 @@ Conventions worth knowing:
 - **Money is decimal strings** in the database, formatted by the Twig `money` filter using the document's currency snapshot.
 - **PDFs and client emails never expose internal cost or profit.** The parts-margin card and the statistics dashboard are admin-only views.
 - **Attachments live outside the web root** (`var/storage/attachments`) and are streamed by `AttachmentController` after auth checks.
+- **A data export is one ZIP archive**, written row by row and file by file (`App\Service\Export`), so its size is not limited by PHP's memory. It is put together in `var/export`, readable by the web server's user only, and deleted once it has been downloaded. What it contains is declared in `ExportTables`; a test fails when an entity gains a field that is neither exported nor deliberately left out.
 
 ## Choosing the database
 
@@ -238,7 +241,7 @@ Set `serverVersion` to the version you actually run, and make sure the matching 
 
 ## Tests
 
-The test suite (490+ tests, 4k+ assertions) hits a real database (MariaDB or PostgreSQL, whichever `DATABASE_URL` names) - there are no DB mocks. Each test runs inside a transaction that is rolled back afterwards (via `dama/doctrine-test-bundle`), so repeated runs are isolated and deterministic. You only need to rebuild the test database when fixtures or the schema change:
+The test suite (530+ tests, 5k+ assertions) hits a real database (MariaDB or PostgreSQL, whichever `DATABASE_URL` names) - there are no DB mocks. Each test runs inside a transaction that is rolled back afterwards (via `dama/doctrine-test-bundle`), so repeated runs are isolated and deterministic. You only need to rebuild the test database when fixtures or the schema change:
 
 ```bash
 # Inside Docker (recommended)

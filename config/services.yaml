@@ -13,6 +13,10 @@ parameters:
     # files may be sensitive and must only be reachable through authenticated
     # controller routes.
     app.attachments_storage_dir: '%kernel.project_dir%/var/storage/attachments'
+    # Where a data export is put together before it is downloaded. On disk
+    # and not in the system's temporary directory, which may be kept in
+    # memory: an export is as large as the workshop's uploaded files.
+    app.export_work_dir: '%kernel.project_dir%/var/export'
 
 services:
     # default configuration for services in *this* file
@@ -47,6 +51,10 @@ services:
         arguments:
             $storageRoot: '%app.attachments_storage_dir%'
 
+    App\Service\Export\DataExporter:
+        arguments:
+            $workRoot: '%app.export_work_dir%'
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
@@ -55,6 +63,7 @@ when@test:
         # Keep test uploads away from the dev storage root so a failing
         # test cannot leave junk in var/storage/attachments.
         app.attachments_storage_dir: '%kernel.project_dir%/var/storage/attachments_test'
+        app.export_work_dir: '%kernel.project_dir%/var/export_test'
 
     services:
         # Swap the real SMTP factory for a recording one so functional tests

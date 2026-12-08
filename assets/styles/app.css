@@ -1321,7 +1321,8 @@ textarea.form-control { min-height: 88px; }
     line-height: 1.45;
 }
 @media (max-width: 767.98px) {
-    .settings-layout { grid-template-columns: 1fr; }
+    /* minmax(0, ...): a wide table scrolls inside its card instead of widening the page. */
+    .settings-layout { grid-template-columns: minmax(0, 1fr); }
     .settings-sidebar { position: static; }
     .settings-nav { flex-direction: row; flex-wrap: wrap; }
 }

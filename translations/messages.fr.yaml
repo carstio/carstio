@@ -548,6 +548,9 @@ settings:
         email:
             title: E-mail / SMTP
             description: Identifiants du serveur de messagerie sortant. L'envoi sera ajouté plus tard.
+        export:
+            title: "Export des données"
+            description: "Téléchargez tout ce que votre atelier a saisi, pour le conserver ou l'utiliser ailleurs."
     company:
         group:
             identity: Identité
@@ -661,6 +664,41 @@ settings:
             from_email_invalid: Veuillez saisir une adresse e-mail d'expéditeur valide.
 
 # Statistics
+    export:
+        group:
+            contents: "Ce que vous obtenez"
+            options: "Options"
+        intro: "Une archive ZIP avec un fichier CSV pour chaque type d'enregistrement, les fichiers que vous avez téléversés et un README qui les explique. Le CSV s'ouvre dans n'importe quel tableur et peut être importé dans d'autres logiciels. Les données sont les vôtres : utilisez-les comme vous en avez besoin."
+        column:
+            file: "Fichier"
+            contents: "Contenu"
+            rows: "Lignes"
+        table:
+            clients: "Vos clients"
+            companies: "Les sociétés de vos clients"
+            cars: "Les véhicules de vos clients"
+            parts: "Votre catalogue de pièces"
+            offers: "Devis"
+            offer_items: "Les lignes des devis"
+            work_orders: "Ordres de réparation"
+            work_order_items: "Les lignes des ordres de réparation"
+            payments: "Paiements"
+            users: "Les utilisateurs de l'atelier, sans mots de passe"
+            attachments: "La liste des fichiers téléversés"
+            files: "Les fichiers téléversés eux-mêmes"
+        files_summary: "%count% fichier, %size%|%count% fichiers, %size%"
+        not_included: "Les paramètres et les mots de passe ne font pas partie de l'export."
+        field:
+            dialect: "Format des fichiers CSV"
+            include_files: "Inclure les fichiers téléversés (%count% fichier, %size%)|Inclure les fichiers téléversés (%count% fichiers, %size%)"
+        dialect:
+            standard: "Virgule entre les colonnes, point décimal (1234.50) : pour l'import dans d'autres logiciels"
+            spreadsheet: "Point-virgule entre les colonnes, virgule décimale (1234,50) : s'ouvre directement dans Excel ou LibreOffice dans la plupart des langues européennes"
+        help:
+            include_files: "Sans eux, l'export est petit et rapide. La liste des fichiers est incluse dans les deux cas."
+            duration: "La préparation de l'archive peut prendre du temps lorsqu'il y a beaucoup de fichiers téléversés. Le téléchargement démarre tout seul."
+        action:
+            download: "Télécharger l'export"
 statistics:
     title: Statistiques
     heading: Statistiques
