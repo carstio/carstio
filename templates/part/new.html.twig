@@ -13,7 +13,7 @@
         <div class="col-lg-9">
             <div class="section-card">
                 {{ form_start(form) }}
-                    <div class="form-section">{{ form_widget(form) }}</div>
+                    <div class="form-section" data-controller="part-price" data-part-price-markup-value="{{ parts_markup }}">{{ form_widget(form) }}</div>
                     <div class="form-footer">
                         <a href="{{ path('app_part_index') }}" class="btn btn-outline-secondary">{{ 'action.cancel'|trans }}</a>
                         <button type="submit" class="btn btn-primary">{{ icon.render('check') }}<span>{{ 'action.save'|trans }}</span></button>

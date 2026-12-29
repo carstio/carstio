@@ -44,6 +44,8 @@ settings:
         error:
             max: The default tax rate cannot exceed 100%.
             must_be_positive: The default tax rate cannot be negative.
+            markup_positive: The markup cannot be negative.
+            markup_max: The markup cannot exceed 500%.
 user:
     error:
         email_invalid: Please enter a valid email address.

@@ -612,6 +612,8 @@ settings:
     tax:
         field:
             default_rate: Tipo impositivo predeterminado (%)
+            parts_markup: Recargo de piezas (%)
+        parts_markup_help: Se añade al precio de coste sin IVA para sugerir el precio de venta sin IVA.
         help: Opcional. Déjelo vacío si su taller no está registrado a efectos de IVA.
         error:
             must_be_positive: El tipo impositivo predeterminado no puede ser negativo.

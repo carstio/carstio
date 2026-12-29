@@ -49,6 +49,7 @@ class SettingsRegistry
 
     public const KEY_DEFAULT_CURRENCY_CODE = 'default_currency_code';
     public const KEY_DEFAULT_TAX_RATE = 'default_tax_rate';
+    public const KEY_PARTS_MARKUP_RATE = 'parts_markup_rate';
 
     public const KEY_OFFER_NUMBER_PREFIX = 'offer_number_prefix';
     public const KEY_WORK_ORDER_NUMBER_PREFIX = 'work_order_number_prefix';
@@ -283,6 +284,20 @@ class SettingsRegistry
             constraints: [
                 new Assert\PositiveOrZero(message: 'settings.tax.error.must_be_positive'),
                 new Assert\LessThanOrEqual(value: 100, message: 'settings.tax.error.max'),
+            ],
+        );
+
+        yield new SettingDefinition(
+            section: self::SECTION_CURRENCY,
+            key: self::KEY_PARTS_MARKUP_RATE,
+            type: SettingType::Float,
+            default: '33',
+            labelKey: 'settings.tax.field.parts_markup',
+            helpKey: 'settings.tax.parts_markup_help',
+            sortOrder: 30,
+            constraints: [
+                new Assert\PositiveOrZero(message: 'settings.tax.error.markup_positive'),
+                new Assert\LessThanOrEqual(value: 500, message: 'settings.tax.error.markup_max'),
             ],
         );
 

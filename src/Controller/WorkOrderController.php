@@ -8,23 +8,27 @@ use App\Enum\AttachmentOwnerType;
 use App\Enum\WorkOrderStatus;
 use App\Form\Attachment\AttachmentUploadData;
 use App\Form\Attachment\AttachmentUploadType;
+use App\Form\PartCatalog;
 use App\Form\WorkOrderType;
 use App\Repository\Attachment\AttachmentRepository;
+use App\Repository\Part\PartRepository;
 use App\Repository\Workshop\WorkOrderRepository;
+use App\Security\Voter\CostVoter;
 use App\Service\Email\ClientDocumentMailer;
 use App\Service\Email\Exception\DocumentEmailFailedException;
 use App\Service\Email\Exception\IncompleteSmtpSettingsException;
 use App\Service\Email\Exception\MissingClientEmailException;
-use App\Security\Voter\CostVoter;
 use App\Service\PartsMarginCalculator;
 use App\Service\Pdf\CompanyProfileProvider;
 use App\Service\Pdf\PdfRenderer;
+use App\Service\Settings\SettingsProvider;
 use App\Service\WorkOrderCalculator;
 use App\Service\WorkOrderFactory;
 use App\Service\Workshop\WorkOrderDeleter;
 use App\Service\Workshop\WorkOrderMileageManager;
 use App\Service\Workshop\WorkOrderPaymentSummarizer;
 use App\Service\Workshop\WorkOrderStatusUpdater;
+use App\Settings\SettingsRegistry;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -109,6 +113,8 @@ final class WorkOrderController extends AbstractController
         WorkOrderMileageManager $mileageManager,
         WorkOrderPaymentSummarizer $paymentSummarizer,
         WorkOrderStatusUpdater $statusUpdater,
+        SettingsProvider $settings,
+        PartRepository $parts,
     ): Response {
         $previousStatus = $workOrder->getStatus();
 
@@ -132,6 +138,8 @@ final class WorkOrderController extends AbstractController
         }
 
         return $this->render('work_order/edit.html.twig', [
+            'parts_markup' => $settings->getFloat(SettingsRegistry::SECTION_CURRENCY, SettingsRegistry::KEY_PARTS_MARKUP_RATE) ?? 0.0,
+            'parts_catalog' => PartCatalog::json($parts->findAll(), $this->isGranted(CostVoter::VIEW_COSTS)),
             'work_order' => $workOrder,
             'form' => $form,
             'payment_summary' => $paymentSummarizer->summarize($workOrder),

@@ -612,6 +612,8 @@ settings:
     tax:
         field:
             default_rate: Standard-Steuersatz (%)
+            parts_markup: Aufschlag für Teile (%)
+        parts_markup_help: Wird zum Einkaufspreis netto addiert, um den Verkaufspreis netto vorzuschlagen.
         help: Optional. Leer lassen, wenn die Werkstatt nicht umsatzsteuerpflichtig ist.
         error:
             must_be_positive: Der Standard-Steuersatz darf nicht negativ sein.

@@ -44,6 +44,8 @@ settings:
         error:
             max: Der Standard-Steuersatz darf 100 % nicht überschreiten.
             must_be_positive: Der Standard-Steuersatz darf nicht negativ sein.
+            markup_positive: Der Aufschlag darf nicht negativ sein.
+            markup_max: Der Aufschlag darf 500 % nicht überschreiten.
 user:
     error:
         email_invalid: Bitte eine gültige E-Mail-Adresse eingeben.

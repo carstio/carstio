@@ -6,7 +6,10 @@ use App\Entity\Sales\Offer;
 use App\Entity\User;
 use App\Enum\OfferStatus;
 use App\Form\OfferType;
+use App\Form\PartCatalog;
+use App\Repository\Part\PartRepository;
 use App\Repository\Sales\OfferRepository;
+use App\Security\Voter\CostVoter;
 use App\Service\Email\ClientDocumentMailer;
 use App\Service\Email\Exception\DocumentEmailFailedException;
 use App\Service\Email\Exception\IncompleteSmtpSettingsException;
@@ -15,11 +18,12 @@ use App\Service\EntityDeleter;
 use App\Service\OfferCalculator;
 use App\Service\OfferFactory;
 use App\Service\OfferToWorkOrderConverter;
-use App\Security\Voter\CostVoter;
 use App\Service\PartsMarginCalculator;
 use App\Service\Pdf\CompanyProfileProvider;
 use App\Service\Pdf\PdfRenderer;
 use App\Service\Sales\OfferStatusUpdater;
+use App\Service\Settings\SettingsProvider;
+use App\Settings\SettingsRegistry;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -81,7 +85,7 @@ final class OfferController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_offer_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    public function edit(Request $request, Offer $offer, EntityManagerInterface $em, OfferCalculator $calculator, OfferStatusUpdater $statusUpdater): Response
+    public function edit(Request $request, Offer $offer, EntityManagerInterface $em, OfferCalculator $calculator, OfferStatusUpdater $statusUpdater, SettingsProvider $settings, PartRepository $parts): Response
     {
         if ($statusUpdater->isLocked($offer)) {
             $this->addFlash('error', 'flash.offer.locked');
@@ -103,6 +107,8 @@ final class OfferController extends AbstractController
         }
 
         return $this->render('offer/edit.html.twig', [
+            'parts_markup' => $settings->getFloat(SettingsRegistry::SECTION_CURRENCY, SettingsRegistry::KEY_PARTS_MARKUP_RATE) ?? 0.0,
+            'parts_catalog' => PartCatalog::json($parts->findAll(), $this->isGranted(CostVoter::VIEW_COSTS)),
             'offer' => $offer,
             'form' => $form,
         ]);

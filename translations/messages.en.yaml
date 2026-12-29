@@ -613,6 +613,8 @@ settings:
     tax:
         field:
             default_rate: Default tax rate (%)
+            parts_markup: Parts markup (%)
+        parts_markup_help: Added to the cost price excl. tax to suggest the sell price excl. tax.
         help: Optional. Leave empty if your workshop is not VAT-registered.
         error:
             must_be_positive: The default tax rate cannot be negative.

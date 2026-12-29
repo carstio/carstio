@@ -44,6 +44,8 @@ settings:
         error:
             max: Le taux de taxe par défaut ne peut pas dépasser 100 %.
             must_be_positive: Le taux de taxe par défaut ne peut pas être négatif.
+            markup_positive: La majoration ne peut pas être négative.
+            markup_max: La majoration ne peut pas dépasser 500 %.
 user:
     error:
         email_invalid: Veuillez saisir une adresse e-mail valide.

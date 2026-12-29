@@ -303,8 +303,8 @@ part:
         sku: SKU
         part_number: Référence
         brand: Marque
-        cost_price: Prix d'achat
-        sell_price: Prix de vente
+        cost_price: Prix d'achat HT
+        sell_price: Prix de vente HT
         unit_profit: Marge unitaire
         unit_margin: Taux de marge
         notes: Notes
@@ -394,7 +394,7 @@ work_order_item:
         name: Désignation
         quantity: Qté
         unit_price: Prix unitaire
-        cost_price: Prix d'achat
+        cost_price: Prix d'achat HT
         discount: Remise
         tax_rate: Taxe %
         line_total: Total
@@ -471,7 +471,7 @@ offer_item:
         name: Désignation
         quantity: Qté
         unit_price: Prix unitaire
-        cost_price: Prix d'achat
+        cost_price: Prix d'achat HT
         discount: Remise
         tax_rate: Taxe %
         line_total: Total
@@ -612,6 +612,8 @@ settings:
     tax:
         field:
             default_rate: Taux de taxe par défaut (%)
+            parts_markup: Majoration sur les pièces (%)
+        parts_markup_help: "Ajoutée au prix d’achat HT pour proposer le prix de vente HT (33 % : 90 € achetés, 119,70 € vendus)."
         help: Optionnel. Laissez vide si l'atelier n'est pas assujetti à la TVA.
         error:
             must_be_positive: Le taux de taxe par défaut ne peut pas être négatif.

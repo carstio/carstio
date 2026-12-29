@@ -13,7 +13,9 @@
     {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
     {{ form_errors(form) }}
 
-    <div data-controller="collection"
+    <div data-controller="collection part-price"
+         data-part-price-markup-value="{{ parts_markup }}"
+         data-part-price-catalog="{{ parts_catalog }}"
          data-collection-prototype-value="{{ form_widget(form.items.vars.prototype)|e('html_attr') }}"
          data-collection-index-value="{{ form.items|length }}">
 

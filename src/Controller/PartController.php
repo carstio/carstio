@@ -6,6 +6,8 @@ use App\Entity\Part\Part;
 use App\Form\PartType;
 use App\Repository\Part\PartRepository;
 use App\Service\EntityDeleter;
+use App\Service\Settings\SettingsProvider;
+use App\Settings\SettingsRegistry;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -27,7 +29,7 @@ final class PartController extends AbstractController
     }
 
     #[Route('/new', name: 'app_part_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $em): Response
+    public function new(Request $request, EntityManagerInterface $em, SettingsProvider $settings): Response
     {
         $part = new Part();
         $form = $this->createForm(PartType::class, $part);
@@ -42,6 +44,7 @@ final class PartController extends AbstractController
         }
 
         return $this->render('part/new.html.twig', [
+            'parts_markup' => $settings->getFloat(SettingsRegistry::SECTION_CURRENCY, SettingsRegistry::KEY_PARTS_MARKUP_RATE) ?? 0.0,
             'form' => $form,
         ]);
     }
@@ -55,7 +58,7 @@ final class PartController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_part_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    public function edit(Request $request, Part $part, EntityManagerInterface $em): Response
+    public function edit(Request $request, Part $part, EntityManagerInterface $em, SettingsProvider $settings): Response
     {
         $form = $this->createForm(PartType::class, $part);
         $form->handleRequest($request);
@@ -69,6 +72,7 @@ final class PartController extends AbstractController
         }
 
         return $this->render('part/edit.html.twig', [
+            'parts_markup' => $settings->getFloat(SettingsRegistry::SECTION_CURRENCY, SettingsRegistry::KEY_PARTS_MARKUP_RATE) ?? 0.0,
             'part' => $part,
             'form' => $form,
         ]);
