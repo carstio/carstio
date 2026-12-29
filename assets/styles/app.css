@@ -1441,8 +1441,17 @@ textarea.form-control { min-height: 88px; }
    Responsive
    ────────────────────────────────────────────────────────── */
 @media (max-width: 991.98px) {
-    .app-sidebar { transform: translateX(-100%); }
+    .app-sidebar {
+        transform: translateX(-100%);
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+    }
     .app-sidebar.show { transform: translateX(0); }
+    .app-sidebar .sidebar-nav {
+        min-height: 0;
+        overscroll-behavior: contain;
+    }
     .app-main { margin-left: 0; }
     .sidebar-toggle { display: inline-flex; }
     .sidebar-backdrop {
@@ -1452,7 +1461,16 @@ textarea.form-control { min-height: 88px; }
         z-index: 1029;
         display: none;
     }
-    .sidebar-backdrop.show { display: block; }
+    .sidebar-backdrop.show {
+        display: block;
+        touch-action: none;
+    }
+
+    /* Prevent the page behind the open sidebar from scrolling. */
+    html:has(.app-sidebar.show),
+    body:has(.app-sidebar.show) {
+        overflow: hidden;
+    }
 
     .app-content { padding: 1rem 1rem 2.5rem; }
     .page-head-title { font-size: 1.25rem; }
