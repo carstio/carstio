@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Settings\RegionalDefaults;
 use App\Enum\MileageUnit;
+use App\Enum\Theme;
 use App\Form\Settings\DataExportType;
 use App\Form\Settings\SettingsSectionType;
 use App\Service\Export\AttachmentExporter;
@@ -148,6 +149,31 @@ final class SettingsController extends AbstractController
         return $this->render('settings/regional.html.twig', [
             'form' => $form,
             'active_section' => 'regional',
+        ]);
+    }
+
+    #[Route('/appearance', name: 'app_settings_appearance', methods: ['GET', 'POST'])]
+    public function appearance(Request $request, SettingsProvider $provider, SettingsManager $manager): Response
+    {
+        $section = SettingsRegistry::SECTION_APPEARANCE;
+        $values = $provider->valuesForSection($section);
+        if (Theme::tryFrom((string) ($values[SettingsRegistry::KEY_THEME] ?? '')) === null) {
+            $values[SettingsRegistry::KEY_THEME] = Theme::Default->value;
+        }
+
+        $form = $this->createSectionForm($section, $values);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $manager->setMany($section, $form->getData());
+            $this->addFlash('success', 'flash.settings.appearance.saved');
+
+            return $this->redirectToRoute('app_settings_appearance');
+        }
+
+        return $this->render('settings/appearance.html.twig', [
+            'form' => $form,
+            'active_section' => 'appearance',
         ]);
     }
 

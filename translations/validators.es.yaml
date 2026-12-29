@@ -20,6 +20,9 @@ mileage:
     error:
         negative: El kilometraje no puede ser negativo.
 settings:
+    appearance:
+        error:
+            theme_invalid: Elija un tema admitido.
     company:
         error:
             email_invalid: Introduzca un correo electrónico válido.

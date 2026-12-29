@@ -8,6 +8,7 @@ use App\Enum\MileageUnit;
 use App\Enum\SettingType;
 use App\Enum\SmtpEncryption;
 use App\Enum\SupportedLocale;
+use App\Enum\Theme;
 use App\Service\Settings\TimezoneChoiceProvider;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -26,6 +27,7 @@ class SettingsRegistry
 {
     public const SECTION_COMPANY = 'company';
     public const SECTION_REGIONAL = 'regional';
+    public const SECTION_APPEARANCE = 'appearance';
     public const SECTION_CURRENCY = 'currency';
     public const SECTION_DOCUMENTS = 'documents';
     public const SECTION_EMAIL = 'email';
@@ -46,6 +48,8 @@ class SettingsRegistry
     public const KEY_DATE_FORMAT = 'date_format';
     public const KEY_TIME_FORMAT = 'time_format';
     public const KEY_MILEAGE_UNIT = 'mileage_unit';
+
+    public const KEY_THEME = 'theme';
 
     public const KEY_DEFAULT_CURRENCY_CODE = 'default_currency_code';
     public const KEY_DEFAULT_TAX_RATE = 'default_tax_rate';
@@ -259,6 +263,20 @@ class SettingsRegistry
             choices: MileageUnit::choices(),
             sortOrder: 50,
             constraints: [new Assert\Choice(callback: [MileageUnit::class, 'values'], message: 'settings.regional.error.mileage_unit_invalid')],
+        );
+
+        // Appearance.
+        yield new SettingDefinition(
+            section: self::SECTION_APPEARANCE,
+            key: self::KEY_THEME,
+            type: SettingType::Choice,
+            default: Theme::Default->value,
+            labelKey: 'settings.appearance.field.theme',
+            helpKey: 'settings.appearance.help.theme',
+            required: true,
+            choices: Theme::choices(),
+            sortOrder: 10,
+            constraints: [new Assert\Choice(callback: [Theme::class, 'values'], message: 'settings.appearance.error.theme_invalid')],
         );
 
         // Currency & tax.

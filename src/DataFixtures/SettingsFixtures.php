@@ -7,6 +7,7 @@ use App\Enum\Currency;
 use App\Enum\SettingType;
 use App\Enum\SmtpEncryption;
 use App\Enum\SupportedLocale;
+use App\Enum\Theme;
 use App\Settings\SettingsRegistry;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -42,6 +43,9 @@ class SettingsFixtures extends Fixture
             [SettingsRegistry::SECTION_REGIONAL, SettingsRegistry::KEY_DATE_FORMAT,    'Y-m-d'],
             [SettingsRegistry::SECTION_REGIONAL, SettingsRegistry::KEY_TIME_FORMAT,    'H:i'],
             [SettingsRegistry::SECTION_REGIONAL, SettingsRegistry::KEY_MILEAGE_UNIT,   'km'],
+
+            // Appearance
+            [SettingsRegistry::SECTION_APPEARANCE, SettingsRegistry::KEY_THEME, Theme::Default->value],
 
             // Currency / tax
             [SettingsRegistry::SECTION_CURRENCY, SettingsRegistry::KEY_DEFAULT_CURRENCY_CODE, Currency::DEFAULT->value],

@@ -13,21 +13,43 @@ export default class extends Controller {
     static targets = ['canvas'];
     static values = { config: Object };
 
-    static palette = [
-        '#2563eb',
-        '#16a34a',
-        '#d97706',
-        '#dc2626',
-        '#0891b2',
-        '#7c3aed',
-        '#475569',
-        '#0ea5e9',
-        '#ea580c',
-        '#65a30d',
-    ];
+    static palettes = {
+        default: [
+            '#2563eb',
+            '#16a34a',
+            '#d97706',
+            '#dc2626',
+            '#0891b2',
+            '#7c3aed',
+            '#475569',
+            '#0ea5e9',
+            '#ea580c',
+            '#65a30d',
+        ],
+        'catppuccin-mocha': [
+            '#b4befe',
+            '#a6e3a1',
+            '#f9e2af',
+            '#f38ba8',
+            '#89dceb',
+            '#cba6f7',
+            '#94e2d5',
+            '#89b4fa',
+            '#fab387',
+            '#f5c2e7',
+        ],
+    };
+
+    static lineBackgrounds = {
+        default: 'rgba(37, 99, 235, 0.12)',
+        'catppuccin-mocha': 'rgba(180, 190, 254, 0.14)',
+    };
 
     connect() {
         if (!this.hasCanvasTarget || !this.configValue) return;
+
+        Chart.defaults.color = this._theme === 'catppuccin-mocha' ? '#a6adc8' : '#666';
+        Chart.defaults.borderColor = this._theme === 'catppuccin-mocha' ? '#39394c' : 'rgba(0, 0, 0, 0.1)';
 
         const config = this.configValue;
         const datasets = this._buildDatasets(config);
@@ -49,8 +71,13 @@ export default class extends Controller {
         }
     }
 
+    get _theme() {
+        return document.documentElement.dataset.theme === 'catppuccin-mocha' ? 'catppuccin-mocha' : 'default';
+    }
+
     _buildDatasets(config) {
-        const palette = this.constructor.palette;
+        const theme = this._theme;
+        const palette = this.constructor.palettes[theme];
 
         if (config.type === 'doughnut') {
             return [{
@@ -64,7 +91,7 @@ export default class extends Controller {
             return [{
                 data: config.values,
                 borderColor: palette[0],
-                backgroundColor: 'rgba(37, 99, 235, 0.12)',
+                backgroundColor: this.constructor.lineBackgrounds[theme],
                 borderWidth: 2,
                 fill: true,
                 tension: 0.3,

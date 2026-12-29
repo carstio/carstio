@@ -483,11 +483,109 @@ class SettingsControllerTest extends WebTestCase
         }
     }
 
+    public function testAppearancePageSavesAndAppliesTheme(): void
+    {
+        $client = $this->loginAdmin();
+        $manager = static::getContainer()->get(SettingsManager::class);
+        $manager->set(SettingsRegistry::SECTION_APPEARANCE, SettingsRegistry::KEY_THEME, 'default');
+
+        try {
+            $crawler = $client->request('GET', '/settings/appearance');
+            $this->assertResponseIsSuccessful();
+            $this->assertSelectorExists('a[href="/settings/appearance"]');
+
+            $select = $crawler->filter('select[name="settings_section[theme]"]');
+            $this->assertCount(1, $select);
+            $options = $select->filter('option')->each(fn ($node) => $node->attr('value'));
+            $this->assertContains('default', $options);
+            $this->assertContains('catppuccin-mocha', $options);
+
+            $form = $crawler->selectButton('Save')->form();
+            $form['settings_section[theme]'] = 'catppuccin-mocha';
+            $client->submit($form);
+
+            $this->assertResponseRedirects('/settings/appearance');
+            $this->assertSame(
+                'catppuccin-mocha',
+                $this->provider()->getString(SettingsRegistry::SECTION_APPEARANCE, SettingsRegistry::KEY_THEME),
+            );
+
+            $client->followRedirect();
+            $this->assertSelectorExists('html[data-theme="catppuccin-mocha"][data-bs-theme="dark"]');
+            $this->assertSelectorExists('link[href*="catppuccin-mocha"]');
+
+            $client->request('GET', '/clients');
+            $this->assertSelectorExists('html[data-theme="catppuccin-mocha"][data-bs-theme="dark"]');
+        } finally {
+            $manager->set(SettingsRegistry::SECTION_APPEARANCE, SettingsRegistry::KEY_THEME, 'default');
+        }
+    }
+
+    public function testDefaultThemeDoesNotLoadCatppuccinAssets(): void
+    {
+        $client = $this->loginAdmin();
+        static::getContainer()->get(SettingsManager::class)->set(
+            SettingsRegistry::SECTION_APPEARANCE,
+            SettingsRegistry::KEY_THEME,
+            'default',
+        );
+
+        $crawler = $client->request('GET', '/clients');
+
+        $this->assertSelectorExists('html[data-theme="default"][data-bs-theme="light"]');
+        $this->assertCount(0, $crawler->filter('link[href*="catppuccin-mocha"]'));
+    }
+
+    public function testInvalidThemeIsRejected(): void
+    {
+        $client = $this->loginAdmin();
+        static::getContainer()->get(SettingsManager::class)->set(
+            SettingsRegistry::SECTION_APPEARANCE,
+            SettingsRegistry::KEY_THEME,
+            'default',
+        );
+
+        $client->request('POST', '/settings/appearance', [
+            'settings_section' => ['theme' => 'unknown'],
+        ]);
+
+        $this->assertResponseStatusCodeSame(422);
+        $this->assertSame(
+            'default',
+            $this->provider()->getString(SettingsRegistry::SECTION_APPEARANCE, SettingsRegistry::KEY_THEME),
+        );
+    }
+
+    public function testAppearancePageFallsBackWhenStoredThemeIsInvalid(): void
+    {
+        $client = $this->loginAdmin();
+        $repo = static::getContainer()->get(SettingRepository::class);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $row = $repo->findOneByKey(SettingsRegistry::SECTION_APPEARANCE, SettingsRegistry::KEY_THEME);
+        self::assertNotNull($row);
+        $original = $row->getValue();
+        $row->setValue('unknown');
+        $em->flush();
+
+        try {
+            $crawler = $client->request('GET', '/settings/appearance');
+
+            $this->assertResponseIsSuccessful();
+            $this->assertSelectorExists('html[data-theme="default"][data-bs-theme="light"]');
+            $selected = $crawler->filter('select[name="settings_section[theme]"] option[selected]');
+            $this->assertCount(1, $selected);
+            $this->assertSame('default', $selected->attr('value'));
+        } finally {
+            $row->setValue($original);
+            $em->flush();
+        }
+    }
+
     public function testFixturesSeedExpectedSections(): void
     {
         $this->loginAdmin();
 
-        $sections = ['company', 'regional', 'currency', 'documents', 'email'];
+        $sections = ['company', 'regional', 'appearance', 'currency', 'documents', 'email'];
         foreach ($sections as $section) {
             $rows = static::getContainer()->get(SettingRepository::class)->findBySection($section);
             $this->assertNotEmpty($rows, sprintf('Fixtures should seed at least one row for section "%s".', $section));

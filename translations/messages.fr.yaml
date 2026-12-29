@@ -185,6 +185,8 @@ flash:
             logo_removed: Logo de l'entreprise supprimé.
         regional:
             saved: Paramètres régionaux enregistrés.
+        appearance:
+            saved: Paramètres d'apparence enregistrés.
         currency_tax:
             saved: Paramètres de devise et de taxe enregistrés.
         documents:
@@ -539,6 +541,9 @@ settings:
         regional:
             title: Régional
             description: Langue, fuseau horaire et formats de date utilisés dans l'application.
+        appearance:
+            title: Apparence
+            description: Thème de couleurs utilisé dans toute l'application.
         currency_tax:
             title: Devise et taxe
             description: Devise et taux de taxe par défaut pour les nouveaux documents.
@@ -600,6 +605,17 @@ settings:
         error:
             timezone_invalid: Veuillez saisir un fuseau horaire IANA valide.
             mileage_unit_invalid: Veuillez choisir une unité de kilométrage prise en charge.
+    appearance:
+        group:
+            theme: Thème de couleurs
+        field:
+            theme: Thème
+        help:
+            intro: Choisissez l'apparence de Carstio. Le thème par défaut conserve l'interface claire d'origine.
+            theme: Appliqué à toutes les pages, y compris la connexion. Les impressions et PDF ne sont pas modifiés.
+        theme:
+            default: Par défaut (clair)
+            catppuccin_mocha: Catppuccin Mocha Lavender
     currency:
         field:
             code: Devise par défaut

@@ -3,6 +3,7 @@
 namespace App\Tests\Unit\Settings;
 
 use App\Enum\SettingType;
+use App\Enum\Theme;
 use App\Settings\SettingsRegistry;
 use PHPUnit\Framework\TestCase;
 
@@ -77,5 +78,18 @@ class SettingsRegistryTest extends TestCase
         }
         $this->assertContains('Europe/Sofia', $flat);
         $this->assertContains('UTC', $flat);
+    }
+
+    public function testAppearanceThemeIsARequiredChoiceWithDefault(): void
+    {
+        $definition = (new SettingsRegistry())->get(
+            SettingsRegistry::SECTION_APPEARANCE,
+            SettingsRegistry::KEY_THEME,
+        );
+
+        $this->assertSame(SettingType::Choice, $definition->type);
+        $this->assertSame(Theme::Default->value, $definition->default);
+        $this->assertSame(Theme::choices(), $definition->choices);
+        $this->assertTrue($definition->required);
     }
 }

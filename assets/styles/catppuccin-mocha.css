@@ -1,0 +1,160 @@
+/* Optional Catppuccin Mocha Lavender theme. Print styles remain unchanged. */
+@font-face {
+    font-family: Adwaita;
+    src: url('../fonts/AdwaitaSans-Regular.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../fonts/JetBrainsMono-Medium.woff2') format('woff2');
+    font-weight: 500 700;
+    font-display: swap;
+}
+
+@media screen {
+    html[data-theme="catppuccin-mocha"] {
+        --crust: #11111b;
+        --mantle: #181825;
+        --base: #1e1e2e;
+        --card: #252537;
+        --surface0: #313244;
+        --surface1: #45475a;
+        --line: #39394c;
+        --overlay1: #7f849c;
+        --subtext0: #a6adc8;
+        --subtext1: #bac2de;
+        --ctp-text: #cdd6f4;
+        --bright: #f5f3ff;
+        --lavender: #b4befe;
+        --mauve: #cba6f7;
+        --blue: #89b4fa;
+        --sky: #89dceb;
+        --teal: #94e2d5;
+        --green: #a6e3a1;
+        --yellow: #f9e2af;
+        --peach: #fab387;
+        --red: #f38ba8;
+
+        color-scheme: dark;
+
+        --cs-primary: var(--lavender);
+        --cs-primary-hover: var(--mauve);
+        --cs-primary-soft: rgba(180, 190, 254, .13);
+        --cs-sidebar-bg: var(--mantle);
+        --cs-sidebar-hover: var(--surface0);
+        --cs-sidebar-active: var(--surface0);
+        --cs-sidebar-text: var(--subtext1);
+        --cs-sidebar-muted: var(--subtext0);
+        --cs-sidebar-section: var(--overlay1);
+        --cs-body-bg: var(--base);
+        --cs-surface: var(--card);
+        --cs-surface-muted: #2a2a3d;
+        --cs-border: var(--line);
+        --cs-border-strong: var(--surface1);
+        --cs-border-subtle: var(--line);
+        --cs-text: var(--ctp-text);
+        --cs-text-strong: var(--bright);
+        --cs-muted: var(--subtext0);
+        --cs-subtle: var(--overlay1);
+        --cs-success: var(--green);
+        --cs-success-soft: rgba(166, 227, 161, .14);
+        --cs-warning: var(--yellow);
+        --cs-warning-soft: rgba(249, 226, 175, .14);
+        --cs-danger: var(--red);
+        --cs-danger-soft: rgba(243, 139, 168, .15);
+        --cs-info: var(--sky);
+        --cs-info-soft: rgba(137, 220, 235, .14);
+        --cs-shadow-sm: 0 1px 2px rgba(0, 0, 0, .35);
+        --cs-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+        --cs-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+        --bs-font-sans-serif: Adwaita, Inter, system-ui, sans-serif;
+        --bs-font-monospace: 'JetBrains Mono', ui-monospace, monospace;
+        --bs-body-bg: var(--base);
+        --bs-body-bg-rgb: 30, 30, 46;
+        --bs-body-color: var(--ctp-text);
+        --bs-body-color-rgb: 205, 214, 244;
+        --bs-emphasis-color: var(--bright);
+        --bs-emphasis-color-rgb: 245, 243, 255;
+        --bs-secondary-color: var(--subtext0);
+        --bs-secondary-bg: var(--surface0);
+        --bs-tertiary-color: var(--overlay1);
+        --bs-tertiary-bg: var(--card);
+        --bs-heading-color: var(--bright);
+        --bs-border-color: var(--line);
+        --bs-primary: var(--lavender);
+        --bs-primary-rgb: 180, 190, 254;
+        --bs-success-rgb: 166, 227, 161;
+        --bs-warning-rgb: 249, 226, 175;
+        --bs-danger-rgb: 243, 139, 168;
+        --bs-info-rgb: 137, 220, 235;
+        --bs-link-color: var(--lavender);
+        --bs-link-color-rgb: 180, 190, 254;
+        --bs-link-hover-color: var(--mauve);
+        --bs-link-hover-color-rgb: 203, 166, 247;
+        --bs-code-color: var(--peach);
+        --bs-form-valid-color: var(--green);
+        --bs-form-invalid-color: var(--red);
+
+        body { font-family: var(--bs-font-sans-serif); }
+        h1, h2, h3, h4, .page-head-title { color: var(--bright); letter-spacing: -.025em; }
+        & ::selection { color: var(--mantle); background: var(--teal); }
+        & :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+        .app-sidebar { border-right: 1px solid var(--line); }
+        .app-sidebar .sidebar-brand b { color: var(--lavender); font-weight: inherit; }
+        .app-sidebar .nav-link.active { color: var(--lavender); }
+        .app-sidebar .sidebar-footer .user-name { color: var(--ctp-text); }
+
+        .btn-primary, .btn-success, .btn-danger, .btn-warning, .btn-info { --bs-btn-color: var(--base); --bs-btn-hover-color: var(--base); --bs-btn-active-color: var(--base); --bs-btn-disabled-color: var(--base); }
+        .btn-primary { --bs-btn-bg: var(--lavender); --bs-btn-border-color: var(--lavender); --bs-btn-hover-bg: var(--mauve); --bs-btn-hover-border-color: var(--mauve); --bs-btn-active-bg: var(--mauve); --bs-btn-active-border-color: var(--mauve); --bs-btn-disabled-bg: var(--lavender); --bs-btn-disabled-border-color: var(--lavender); }
+        .btn-primary, .btn-primary:hover, .btn-primary:focus, .btn-primary:active, .btn-primary:disabled, .btn-success, .btn-success:hover, .btn-danger, .btn-danger:hover { color: var(--base); }
+        .btn-primary:hover, .btn-primary:focus { background-color: var(--mauve); border-color: var(--mauve); }
+        .btn-success { --bs-btn-bg: var(--green); --bs-btn-border-color: var(--green); --bs-btn-hover-bg: var(--teal); --bs-btn-hover-border-color: var(--teal); --bs-btn-active-bg: var(--teal); --bs-btn-active-border-color: var(--teal); --bs-btn-disabled-bg: var(--green); }
+        .btn-danger { --bs-btn-bg: var(--red); --bs-btn-border-color: var(--red); --bs-btn-hover-bg: #eba0ac; --bs-btn-hover-border-color: #eba0ac; --bs-btn-active-bg: #eba0ac; --bs-btn-active-border-color: #eba0ac; --bs-btn-disabled-bg: var(--red); }
+        .btn-outline-primary, .btn-outline-secondary, .btn-outline-success, .btn-outline-danger { --bs-btn-hover-color: var(--base); --bs-btn-active-color: var(--base); }
+        .btn-outline-primary { --bs-btn-color: var(--lavender); --bs-btn-border-color: var(--lavender); --bs-btn-hover-bg: var(--lavender); --bs-btn-hover-border-color: var(--lavender); --bs-btn-active-bg: var(--lavender); --bs-btn-active-border-color: var(--lavender); }
+        .btn-outline-secondary { --bs-btn-color: var(--subtext1); --bs-btn-border-color: var(--surface1); --bs-btn-hover-color: var(--bright); --bs-btn-hover-bg: var(--surface0); --bs-btn-hover-border-color: var(--surface1); --bs-btn-active-color: var(--bright); --bs-btn-active-bg: var(--surface1); --bs-btn-active-border-color: var(--surface1); }
+        .btn-outline-success { --bs-btn-color: var(--green); --bs-btn-border-color: var(--green); --bs-btn-hover-bg: var(--green); --bs-btn-hover-border-color: var(--green); --bs-btn-active-bg: var(--green); }
+        .btn-outline-danger { --bs-btn-color: var(--red); --bs-btn-border-color: var(--red); --bs-btn-hover-bg: var(--red); --bs-btn-hover-border-color: var(--red); --bs-btn-active-bg: var(--red); }
+
+        .form-control, .form-select, .input-group-text, .global-search-input { background-color: var(--mantle); border-color: var(--surface1); color: var(--ctp-text); }
+        .form-control:focus, .form-select:focus { background-color: var(--mantle); color: var(--bright); border-color: var(--lavender); box-shadow: 0 0 0 3px rgba(180, 190, 254, .18); }
+        .form-control::placeholder { color: var(--overlay1); }
+        .form-control:disabled, .form-control[readonly], .form-select:disabled { background-color: var(--surface0); }
+        .form-check-input { background-color: var(--mantle); border-color: var(--surface1); }
+        .form-check-input:checked { background-color: var(--lavender); border-color: var(--lavender); }
+
+        .ts-wrapper .ts-control, .ts-wrapper.single .ts-control, .ts-wrapper.single.input-active .ts-control, .ts-wrapper.form-select .ts-control { background: var(--mantle); border-color: var(--surface1); color: var(--ctp-text); }
+        .ts-control input, .ts-control .item { color: var(--ctp-text); }
+        .ts-wrapper.focus .ts-control { border-color: var(--lavender); box-shadow: 0 0 0 3px rgba(180, 190, 254, .18); }
+        .ts-dropdown { background: var(--surface0); border-color: var(--surface1); color: var(--ctp-text); }
+        .ts-dropdown .optgroup-header { background: var(--surface0); color: var(--lavender); }
+        .ts-dropdown .optgroup { border-color: var(--surface1); }
+        .ts-dropdown .active, .ts-dropdown .option.active { background: var(--surface1); color: var(--bright); }
+
+        .flatpickr-calendar { background: var(--surface0); border: 1px solid var(--surface1); box-shadow: var(--cs-shadow); }
+        .flatpickr-calendar::before, .flatpickr-calendar::after { display: none; }
+        .flatpickr-months .flatpickr-month, .flatpickr-weekdays, span.flatpickr-weekday, .flatpickr-current-month .flatpickr-monthDropdown-months, .flatpickr-current-month input.cur-year, .flatpickr-time input, .flatpickr-time .flatpickr-time-separator, .flatpickr-time .flatpickr-am-pm { background: var(--surface0); color: var(--ctp-text); fill: var(--ctp-text); }
+        .flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month { color: var(--ctp-text); fill: var(--ctp-text); }
+        .flatpickr-day { color: var(--ctp-text); }
+        .flatpickr-day.prevMonthDay, .flatpickr-day.nextMonthDay, .flatpickr-day.flatpickr-disabled { color: var(--overlay1); }
+        .flatpickr-day:hover, .flatpickr-day.prevMonthDay:hover, .flatpickr-day.nextMonthDay:hover, .flatpickr-time input:hover { background: var(--surface1); border-color: var(--surface1); }
+        .flatpickr-day.today { border-color: var(--teal); }
+        .flatpickr-day.selected, .flatpickr-day.selected:hover { background: var(--lavender); border-color: var(--lavender); color: var(--base); }
+
+        .dropdown-menu { --bs-dropdown-bg: var(--surface0); --bs-dropdown-border-color: var(--surface1); --bs-dropdown-color: var(--ctp-text); --bs-dropdown-link-color: var(--ctp-text); --bs-dropdown-link-hover-bg: var(--surface1); --bs-dropdown-link-hover-color: var(--bright); --bs-dropdown-link-active-bg: var(--surface1); --bs-dropdown-link-active-color: var(--lavender); }
+        .table { --bs-table-bg: transparent; --bs-table-color: var(--ctp-text); --bs-table-border-color: var(--line); }
+        .login-wrapper { background: radial-gradient(ellipse at 50% 30%, #292b44 0, var(--base) 65%); }
+        .status-badge--draft, .status-badge--neutral { background: var(--surface0); color: var(--subtext1); }
+        .status-badge--dark { background: var(--surface1); color: var(--bright); }
+        .alert-success { background: var(--cs-success-soft); border-color: rgba(166, 227, 161, .35); color: var(--green); }
+        .alert-danger { background: var(--cs-danger-soft); border-color: rgba(243, 139, 168, .35); color: var(--red); }
+        .alert-warning { background: var(--cs-warning-soft); border-color: rgba(249, 226, 175, .35); color: var(--yellow); }
+        .alert-info { background: var(--cs-info-soft); border-color: rgba(137, 220, 235, .35); color: var(--sky); }
+
+        .dashboard-calendar { --fc-border-color: var(--line); --fc-page-bg-color: var(--card); --fc-neutral-bg-color: var(--cs-surface-muted); --fc-today-bg-color: var(--cs-primary-soft); --fc-button-bg-color: var(--surface0); --fc-button-border-color: var(--surface1); --fc-button-text-color: var(--ctp-text); --fc-button-hover-bg-color: var(--surface1); --fc-button-hover-border-color: var(--surface1); --fc-button-active-bg-color: var(--surface1); --fc-button-active-border-color: var(--lavender); --fc-event-bg-color: var(--lavender); --fc-event-border-color: var(--lavender); --fc-event-text-color: var(--base); }
+        .dashboard-calendar .fc-col-header-cell, .dashboard-calendar .fc-scrollgrid-section th { background: var(--cs-surface-muted); }
+    }
+}

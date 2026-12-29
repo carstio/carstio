@@ -20,6 +20,9 @@ mileage:
     error:
         negative: Пробегът не може да бъде отрицателен.
 settings:
+    appearance:
+        error:
+            theme_invalid: Моля, изберете поддържана тема.
     company:
         error:
             email_invalid: Моля, въведете валиден имейл адрес.

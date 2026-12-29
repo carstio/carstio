@@ -185,6 +185,8 @@ flash:
             logo_removed: Логото на фирмата е премахнато.
         regional:
             saved: Регионалните настройки са запазени.
+        appearance:
+            saved: Настройките за външния вид са запазени.
         currency_tax:
             saved: Настройките за валута и данък са запазени.
         documents:
@@ -539,6 +541,9 @@ settings:
         regional:
             title: Регионални
             description: Локал, часова зона и формати за дата, използвани в приложението.
+        appearance:
+            title: Външен вид
+            description: Цветова тема, използвана в цялото приложение.
         currency_tax:
             title: Валута и данък
             description: Стандартни валута и данъчна ставка за нови документи.
@@ -600,6 +605,17 @@ settings:
         error:
             timezone_invalid: Моля, въведете валидна IANA часова зона.
             mileage_unit_invalid: Моля, изберете поддържана мерна единица за пробег.
+    appearance:
+        group:
+            theme: Цветова тема
+        field:
+            theme: Тема
+        help:
+            intro: Изберете външния вид на Carstio. Темата по подразбиране запазва оригиналния светъл интерфейс.
+            theme: Прилага се към всички страници, включително вход. Печатът и PDF документите не се променят.
+        theme:
+            default: По подразбиране (светла)
+            catppuccin_mocha: Catppuccin Mocha Lavender
     currency:
         field:
             code: Валута по подразбиране

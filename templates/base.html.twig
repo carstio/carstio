@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="{{ app.request.locale }}">
+{% set theme = app_theme() %}
+<html lang="{{ app.request.locale }}" data-theme="{{ theme }}" data-bs-theme="{{ theme == 'default' ? 'light' : 'dark' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +13,10 @@
     {% block javascripts %}
         {% block importmap %}{{ importmap('app') }}{% endblock %}
     {% endblock %}
+    {% if theme == 'catppuccin-mocha' %}
+        <meta name="theme-color" content="#181825">
+        <link rel="stylesheet" href="{{ asset('styles/catppuccin-mocha.css') }}">
+    {% endif %}
 </head>
 <body data-i18n-button-now="{{ 'js.button.now'|trans }}"
       data-i18n-button-today="{{ 'js.button.today'|trans }}"

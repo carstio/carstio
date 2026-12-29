@@ -185,6 +185,8 @@ flash:
             logo_removed: Firmenlogo entfernt.
         regional:
             saved: Regionale Einstellungen gespeichert.
+        appearance:
+            saved: Darstellungseinstellungen gespeichert.
         currency_tax:
             saved: Währungs- und Steuereinstellungen gespeichert.
         documents:
@@ -539,6 +541,9 @@ settings:
         regional:
             title: Regional
             description: Sprache, Zeitzone und Datumsformate für die App.
+        appearance:
+            title: Darstellung
+            description: Farbschema für die gesamte Anwendung.
         currency_tax:
             title: Währung & Steuer
             description: Standardwährung und Steuersatz für neue Dokumente.
@@ -600,6 +605,17 @@ settings:
         error:
             timezone_invalid: Bitte eine gültige IANA-Zeitzone eingeben.
             mileage_unit_invalid: Bitte eine unterstützte Maßeinheit auswählen.
+    appearance:
+        group:
+            theme: Farbschema
+        field:
+            theme: Farbschema
+        help:
+            intro: Wählen Sie das Erscheinungsbild von Carstio. Das Standarddesign behält die ursprüngliche helle Oberfläche.
+            theme: Wird auf allen Seiten angewendet, einschließlich der Anmeldeseite. Druck und PDF-Dokumente bleiben unverändert.
+        theme:
+            default: Standard (hell)
+            catppuccin_mocha: Catppuccin Mocha Lavender
     currency:
         field:
             code: Standardwährung

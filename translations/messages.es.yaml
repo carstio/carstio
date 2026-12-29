@@ -185,6 +185,8 @@ flash:
             logo_removed: Logotipo de la empresa eliminado.
         regional:
             saved: Ajustes regionales guardados.
+        appearance:
+            saved: Ajustes de apariencia guardados.
         currency_tax:
             saved: Ajustes de moneda e impuestos guardados.
         documents:
@@ -539,6 +541,9 @@ settings:
         regional:
             title: Regional
             description: Idioma, zona horaria y formatos de fecha de la aplicación.
+        appearance:
+            title: Apariencia
+            description: Tema de colores utilizado en toda la aplicación.
         currency_tax:
             title: Moneda e impuestos
             description: Moneda y tipo impositivo predeterminados para nuevos documentos.
@@ -600,6 +605,17 @@ settings:
         error:
             timezone_invalid: Introduzca una zona horaria IANA válida.
             mileage_unit_invalid: Elija una unidad de kilometraje admitida.
+    appearance:
+        group:
+            theme: Tema de color
+        field:
+            theme: Tema
+        help:
+            intro: Elija el aspecto de Carstio. El tema predeterminado conserva la interfaz clara original.
+            theme: Se aplica a todas las páginas, incluido el inicio de sesión. No modifica las impresiones ni los PDF.
+        theme:
+            default: Predeterminado (claro)
+            catppuccin_mocha: Catppuccin Mocha Lavender
     currency:
         field:
             code: Moneda predeterminada
