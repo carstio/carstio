@@ -7,6 +7,7 @@ use App\Entity\Client\Client;
 use App\Entity\Sales\Offer;
 use App\Enum\OfferStatus;
 use App\Service\Formatting\CarLabelFormatter;
+use App\Validator\CarBelongsToClient;
 use App\Validator\StorableTotals;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
@@ -40,6 +41,10 @@ class OfferType extends AbstractType
                 'label' => 'offer.field.client',
                 'placeholder' => 'offer.field.client_placeholder',
                 'constraints' => [new Assert\NotNull()],
+                'attr' => [
+                    'data-controller' => 'client-car',
+                    'data-action' => 'change->client-car#filter',
+                ],
                 'autocomplete' => true,
             ])
             ->add('car', EntityType::class, [
@@ -48,7 +53,9 @@ class OfferType extends AbstractType
                 'label' => 'offer.field.car',
                 'placeholder' => 'offer.field.car_placeholder',
                 'constraints' => [new Assert\NotNull()],
-                'autocomplete' => true,
+                'choice_attr' => static fn (Car $car): array => [
+                    'data-client-id' => $car->getClient()?->getId() ?? '',
+                ],
             ])
             ->add('status', EnumType::class, [
                 'class' => OfferStatus::class,
@@ -134,7 +141,7 @@ class OfferType extends AbstractType
         $resolver->setDefaults([
             'data_class' => Offer::class,
             'include_items' => false,
-            'constraints' => [new StorableTotals()],
+            'constraints' => [new StorableTotals(), new CarBelongsToClient()],
         ]);
     }
 }

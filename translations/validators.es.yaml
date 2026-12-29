@@ -13,6 +13,7 @@ attachment:
 document:
     error:
         total_too_large: El total de este documento es demasiado grande para guardarse.
+        car_client_mismatch: El vehículo seleccionado pertenece a otro cliente.
 item:
     error:
         discount_exceeds_line: El descuento no puede superar el importe de la línea (cantidad × precio unitario).

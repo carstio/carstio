@@ -181,6 +181,63 @@ class OfferControllerTest extends WebTestCase
         }
     }
 
+    public function testCarChoicesCarryTheirClientAndClientChangeFilter(): void
+    {
+        $client = $this->loginClient();
+        $em = static::getContainer()->get('doctrine')->getManager();
+        $offer = $em->getRepository(Offer::class)->findOneBy(['number' => 'OF-2026-0001']);
+        $this->assertNotNull($offer);
+        $otherCar = $em->getRepository(Car::class)->findOneBy(['licensePlate' => 'PB 9013 KE']);
+        $this->assertNotNull($otherCar);
+
+        $crawler = $client->request('GET', '/offers/' . $offer->getId() . '/edit');
+        $this->assertResponseIsSuccessful();
+
+        $clientSelect = $crawler->filter('select[name="offer[client]"]');
+        $this->assertStringContainsString('client-car', (string) $clientSelect->attr('data-controller'));
+        $this->assertSame('change->client-car#filter', $clientSelect->attr('data-action'));
+
+        $carSelect = $crawler->filter('select[name="offer[car]"]');
+        $this->assertStringNotContainsString(
+            'symfony--ux-autocomplete--autocomplete',
+            (string) $carSelect->attr('data-controller'),
+        );
+        $option = $carSelect->filter('option[value="' . $otherCar->getId() . '"]');
+        $this->assertCount(1, $option);
+        $this->assertSame((string) $otherCar->getClient()->getId(), $option->attr('data-client-id'));
+    }
+
+    public function testCarMustBelongToSelectedClient(): void
+    {
+        $client = $this->loginClient();
+        $em = static::getContainer()->get('doctrine')->getManager();
+        $offer = $em->getRepository(Offer::class)->findOneBy(['number' => 'OF-2026-0001']);
+        $this->assertNotNull($offer);
+        $offerId = $offer->getId();
+        $clientId = $offer->getClient()->getId();
+        $carId = $offer->getCar()->getId();
+        $otherCar = $em->getRepository(Car::class)->findOneBy(['licensePlate' => 'PB 9013 KE']);
+        $this->assertNotNull($otherCar);
+
+        $crawler = $client->request('GET', '/offers/' . $offerId . '/edit');
+        $form = $crawler->filter('form[name="offer"]')->form();
+        $values = $form->getPhpValues();
+        $values['offer']['car'] = $otherCar->getId();
+        $client->request($form->getMethod(), $form->getUri(), $values);
+
+        $this->assertResponseStatusCodeSame(422);
+        $this->assertStringContainsString(
+            'The selected car belongs to another client.',
+            $client->getResponse()->getContent(),
+        );
+
+        $em = static::getContainer()->get('doctrine')->getManager();
+        $em->clear();
+        $reloaded = $em->find(Offer::class, $offerId);
+        $this->assertSame($clientId, $reloaded->getClient()->getId());
+        $this->assertSame($carId, $reloaded->getCar()->getId());
+    }
+
     public function testConvertedStatusCannotBeChosenInEditForm(): void
     {
         $client = $this->loginClient();

@@ -131,6 +131,21 @@ class OfferToWorkOrderConverterTest extends TestCase
         $converter->convert($offer, new User());
     }
 
+    public function testCannotConvertOfferWhoseCarBelongsToAnotherClient(): void
+    {
+        $em = $this->createMock(EntityManagerInterface::class);
+        $em->expects($this->never())->method('persist');
+        $em->expects($this->never())->method('flush');
+
+        $offer = $this->makeApprovedOffer();
+        $offer->getCar()->setClient((new Client())->setName('Other Client'));
+
+        $this->expectException(\DomainException::class);
+        $this->expectExceptionMessage('The car of this offer belongs to another client.');
+
+        $this->makeConverter($em)->convert($offer, new User());
+    }
+
     public function testCannotConvertTwice(): void
     {
         $em = $this->createStub(EntityManagerInterface::class);

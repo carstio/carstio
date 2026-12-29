@@ -2,6 +2,7 @@
 
 namespace App\Tests\Functional\Controller;
 
+use App\Entity\Car\Car;
 use App\Entity\Workshop\WorkOrder;
 use App\Enum\WorkOrderStatus;
 use App\Repository\UserRepository;
@@ -184,5 +185,38 @@ class WorkOrderControllerTest extends WebTestCase
         $this->assertSame(WorkOrderStatus::Completed, $workOrder->getStatus());
         $this->assertNotNull($workOrder->getCompletedAt(), 'Completing through the form must stamp completedAt like the status action does.');
         $this->assertEquals($startedAt, $workOrder->getStartedAt(), 'startedAt must be preserved.');
+    }
+
+    public function testCarMustBelongToSelectedClient(): void
+    {
+        $client = $this->loginClient();
+        $em = static::getContainer()->get('doctrine')->getManager();
+        $workOrder = $em->getRepository(WorkOrder::class)->findOneBy(['number' => 'WO-2026-0001']);
+        $this->assertNotNull($workOrder);
+        $workOrderId = $workOrder->getId();
+        $clientId = $workOrder->getClient()->getId();
+        $carId = $workOrder->getCar()->getId();
+        $otherCar = $em->getRepository(Car::class)->findOneBy(['licensePlate' => 'PB 9013 KE']);
+        $this->assertNotNull($otherCar);
+
+        $crawler = $client->request('GET', '/work-orders/' . $workOrderId . '/edit');
+        $clientSelect = $crawler->filter('select[name="work_order[client]"]');
+        $this->assertStringContainsString('client-car', (string) $clientSelect->attr('data-controller'));
+        $form = $crawler->filter('form[name="work_order"]')->form();
+        $values = $form->getPhpValues();
+        $values['work_order']['car'] = $otherCar->getId();
+        $client->request($form->getMethod(), $form->getUri(), $values);
+
+        $this->assertResponseStatusCodeSame(422);
+        $this->assertStringContainsString(
+            'The selected car belongs to another client.',
+            $client->getResponse()->getContent(),
+        );
+
+        $em = static::getContainer()->get('doctrine')->getManager();
+        $em->clear();
+        $reloaded = $em->find(WorkOrder::class, $workOrderId);
+        $this->assertSame($clientId, $reloaded->getClient()->getId());
+        $this->assertSame($carId, $reloaded->getCar()->getId());
     }
 }

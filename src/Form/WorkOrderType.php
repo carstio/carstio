@@ -8,6 +8,7 @@ use App\Entity\Workshop\WorkOrder;
 use App\Enum\WorkOrderStatus;
 use App\Service\Formatting\CarLabelFormatter;
 use App\Service\Workshop\WorkOrderMileageManager;
+use App\Validator\CarBelongsToClient;
 use App\Validator\StorableTotals;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
@@ -43,6 +44,10 @@ class WorkOrderType extends AbstractType
                 'label' => 'work_order.field.client',
                 'placeholder' => 'work_order.field.client_placeholder',
                 'constraints' => [new Assert\NotNull()],
+                'attr' => [
+                    'data-controller' => 'client-car',
+                    'data-action' => 'change->client-car#filter',
+                ],
                 'autocomplete' => true,
             ])
             ->add('car', EntityType::class, [
@@ -51,7 +56,9 @@ class WorkOrderType extends AbstractType
                 'label' => 'work_order.field.car',
                 'placeholder' => 'work_order.field.car_placeholder',
                 'constraints' => [new Assert\NotNull()],
-                'autocomplete' => true,
+                'choice_attr' => static fn (Car $car): array => [
+                    'data-client-id' => $car->getClient()?->getId() ?? '',
+                ],
             ])
             ->add('status', EnumType::class, [
                 'class' => WorkOrderStatus::class,
@@ -167,7 +174,7 @@ class WorkOrderType extends AbstractType
         $resolver->setDefaults([
             'data_class' => WorkOrder::class,
             'include_items' => false,
-            'constraints' => [new StorableTotals()],
+            'constraints' => [new StorableTotals(), new CarBelongsToClient()],
         ]);
     }
 }

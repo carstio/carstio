@@ -25,6 +25,18 @@ class OfferToWorkOrderConverter
             throw new \DomainException('Only approved offers without an existing work order can be converted.');
         }
 
+        // A legacy offer may pair a car with the wrong client (the
+        // CarBelongsToClient validator only guards form submissions):
+        // never carry that inconsistency into the new work order.
+        $client = $offer->getClient();
+        $carOwner = $offer->getCar()?->getClient();
+        if ($client !== null && $carOwner !== null
+            && $client !== $carOwner
+            && ($client->getId() === null || $client->getId() !== $carOwner->getId())
+        ) {
+            throw new \DomainException('The car of this offer belongs to another client.');
+        }
+
         $workOrder = $this->workOrderFactory->createForUser($user);
         $workOrder->setClient($offer->getClient());
         $workOrder->setCar($offer->getCar());
