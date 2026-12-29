@@ -222,6 +222,8 @@ client:
         new: Нов клиент
     field:
         name: Име
+        first_name: Собствено име
+        last_name: Фамилия
         phone: Телефон
         email: Имейл
         notes: Бележки

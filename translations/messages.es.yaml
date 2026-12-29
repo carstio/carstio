@@ -222,6 +222,8 @@ client:
         new: Nuevo cliente
     field:
         name: Nombre
+        first_name: Nombre
+        last_name: Apellidos
         phone: Teléfono
         email: Correo
         notes: Notas

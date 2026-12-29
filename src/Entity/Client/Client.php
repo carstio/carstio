@@ -20,6 +20,12 @@ class Client
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
+    #[ORM\Column(length: 100, nullable: true)]
+    private ?string $firstName = null;
+
+    #[ORM\Column(length: 150, nullable: true)]
+    private ?string $lastName = null;
+
     #[ORM\Column(length: 255)]
     private ?string $phone = null;
 
@@ -60,6 +66,54 @@ class Client
     public function setName(string $name): static
     {
         $this->name = $name;
+        $this->firstName = $this->lastName = null;
+
+        return $this;
+    }
+
+    public function getFirstName(): ?string
+    {
+        return $this->firstName ?? self::splitName((string) $this->name)[0];
+    }
+
+    public function setFirstName(?string $firstName): static
+    {
+        $lastName = $this->getLastName();
+        $this->firstName = trim((string) $firstName) ?: null;
+        $this->lastName = $lastName;
+
+        return $this->compose();
+    }
+
+    public function getLastName(): ?string
+    {
+        return $this->lastName ?? self::splitName((string) $this->name)[1];
+    }
+
+    public function setLastName(?string $lastName): static
+    {
+        $this->firstName = $this->getFirstName();
+        $this->lastName = trim((string) $lastName) ?: null;
+
+        return $this->compose();
+    }
+
+    /**
+     * Split a legacy full name at the first whitespace sequence. A single
+     * word is treated as the last name.
+     *
+     * @return array{?string, ?string}
+     */
+    public static function splitName(string $name): array
+    {
+        $parts = preg_split('/\s+/u', trim($name), 2) ?: [''];
+
+        return isset($parts[1]) ? [$parts[0], $parts[1]] : [null, $parts[0] !== '' ? $parts[0] : null];
+    }
+
+    private function compose(): static
+    {
+        $this->name = trim(($this->firstName ?? '') . ' ' . ($this->lastName ?? ''));
 
         return $this;
     }

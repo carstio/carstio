@@ -99,7 +99,7 @@ final class DataExportControllerTest extends WebTestCase
             $zip = new \ZipArchive();
             self::assertTrue($zip->open($path));
             self::assertNotFalse($zip->locateName('README.txt'));
-            self::assertStringStartsWith("\xEF\xBB\xBFid;name;phone;email;notes\r\n", (string) $zip->getFromName('clients.csv'));
+            self::assertStringStartsWith("\xEF\xBB\xBFid;name;first_name;last_name;phone;email;notes\r\n", (string) $zip->getFromName('clients.csv'));
             $zip->close();
         } finally {
             @unlink($path);

@@ -54,6 +54,8 @@ final class ExportTables
             new ExportTable('clients', Client::class, 'client', '', 'client.id', [
                 'id' => ['client.id', Type::Integer],
                 'name' => ['client.name', Type::Text],
+                'first_name' => ['client.firstName', Type::Text],
+                'last_name' => ['client.lastName', Type::Text],
                 'phone' => ['client.phone', Type::Text],
                 'email' => ['client.email', Type::Text],
                 'notes' => ['client.notes', Type::Text],

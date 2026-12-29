@@ -61,7 +61,8 @@ class ClientControllerTest extends WebTestCase
         $client->request('GET', '/clients/new');
 
         $client->submitForm('Save', [
-            'client[name]' => 'Test Client',
+            'client[firstName]' => 'Test',
+            'client[lastName]' => 'Client',
             'client[phone]' => '+1 555-9999',
             'client[email]' => 'test@example.com',
         ]);
@@ -70,6 +71,11 @@ class ClientControllerTest extends WebTestCase
         $client->followRedirect();
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.alert-success', 'Client created successfully');
+
+        $created = static::getContainer()->get(ClientRepository::class)->findOneBy(['name' => 'Test Client']);
+        self::assertNotNull($created);
+        self::assertSame('Test', $created->getFirstName());
+        self::assertSame('Client', $created->getLastName());
     }
 
     public function testCreateClientValidation(): void
@@ -78,7 +84,8 @@ class ClientControllerTest extends WebTestCase
         $client->request('GET', '/clients/new');
 
         $client->submitForm('Save', [
-            'client[name]' => '',
+            'client[firstName]' => '',
+            'client[lastName]' => '',
             'client[phone]' => '',
         ]);
 
@@ -91,7 +98,8 @@ class ClientControllerTest extends WebTestCase
         $client->request('GET', '/clients/new');
 
         $client->submitForm('Save', [
-            'client[name]' => str_repeat('x', 256),
+            'client[firstName]' => str_repeat('x', 101),
+            'client[lastName]' => str_repeat('y', 151),
             'client[phone]' => '+1 555-0000',
             'client[email]' => "not-an-email'+alert(1)+'",
         ]);

@@ -15,19 +15,22 @@ class ClientFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $john = new Client();
-        $john->setName('John Doe');
+        $john->setFirstName('John');
+        $john->setLastName('Doe');
         $john->setPhone('+1 555-0101');
         $john->setEmail('john.doe@example.com');
         $manager->persist($john);
 
         $alice = new Client();
-        $alice->setName('Alice Smith');
+        $alice->setFirstName('Alice');
+        $alice->setLastName('Smith');
         $alice->setPhone('+1 555-0102');
         $alice->setEmail('alice.smith@example.com');
         $manager->persist($alice);
 
         $bob = new Client();
-        $bob->setName('Bob Brown');
+        $bob->setFirstName('Bob');
+        $bob->setLastName('Brown');
         $bob->setPhone('+1 555-0103');
         $manager->persist($bob);
 

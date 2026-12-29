@@ -19,9 +19,14 @@ class ClientType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name', TextType::class, [
-                'label' => 'client.field.name',
-                'constraints' => [new Assert\NotBlank(), new Assert\Length(max: 255)],
+            ->add('firstName', TextType::class, [
+                'label' => 'client.field.first_name',
+                'required' => false,
+                'constraints' => [new Assert\Length(max: 100)],
+            ])
+            ->add('lastName', TextType::class, [
+                'label' => 'client.field.last_name',
+                'constraints' => [new Assert\NotBlank(), new Assert\Length(max: 150)],
             ])
             ->add('phone', TextType::class, [
                 'label' => 'client.field.phone',

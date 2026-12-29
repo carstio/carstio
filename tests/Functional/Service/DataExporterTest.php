@@ -163,7 +163,11 @@ final class DataExporterTest extends KernelTestCase
         }
 
         // The client and the car themselves.
-        self::assertSame($client->getPhone(), $this->rowById($this->csv($archive, 'clients.csv'), (int) $client->getId())['phone']);
+        $clientRow = $this->rowById($this->csv($archive, 'clients.csv'), (int) $client->getId());
+        self::assertSame($client->getName(), $clientRow['name']);
+        self::assertSame($client->getFirstName(), $clientRow['first_name']);
+        self::assertSame($client->getLastName(), $clientRow['last_name']);
+        self::assertSame($client->getPhone(), $clientRow['phone']);
         self::assertSame((string) $car->getVin(), $this->rowById($this->csv($archive, 'cars.csv'), (int) $car->getId())['vin']);
     }
 

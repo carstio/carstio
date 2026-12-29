@@ -50,7 +50,7 @@ final class SessionRevocationTest extends WebTestCase
 
         $this->change('mechanic@carstio.local', static fn (User $user) => $user->setIsActive(false));
 
-        $form['client[name]'] = 'Created After Deactivation';
+        $form['client[lastName]'] = 'Created After Deactivation';
         $this->client->submit($form);
         self::assertResponseRedirects('/login');
 
