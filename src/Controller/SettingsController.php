@@ -19,17 +19,19 @@ use App\Settings\SettingsRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Validator\Constraints\File;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Settings UI. Each route renders a section template using the same
- * dynamic form type ({@see SettingsSectionType}) plus any section-specific
- * extras (logo upload, SMTP password input).
+ * dynamic form type ({@see SettingsSectionType}) plus section-specific
+ * extras (logo upload, SMTP password and DocuSeal API token inputs).
  */
 #[Route('/settings')]
 #[IsGranted('ROLE_ADMIN')]
@@ -217,6 +219,57 @@ final class SettingsController extends AbstractController
         ]);
     }
 
+    #[Route('/signature', name: 'app_settings_signature', methods: ['GET', 'POST'])]
+    public function signature(Request $request, SettingsProvider $provider, SettingsManager $manager, TranslatorInterface $translator): Response
+    {
+        $section = SettingsRegistry::SECTION_SIGNATURE;
+        // The API token is write-only and managed by the dedicated input below.
+        $values = $provider->valuesForSection($section);
+        unset($values[SettingsRegistry::KEY_SIGNATURE_TOKEN]);
+        $form = $this->createSectionForm($section, $values);
+        $form->add('newToken', PasswordType::class, [
+            'label' => 'settings.signature.field.token',
+            'help' => 'settings.signature.help.token',
+            'mapped' => false,
+            'required' => false,
+            'attr' => ['autocomplete' => 'new-password', 'placeholder' => '••••••••'],
+        ]);
+        $form->handleRequest($request);
+
+        $newToken = $form->get('newToken')->getData();
+        $newToken = is_string($newToken) ? trim($newToken) : '';
+        if ($form->isSubmitted() && $form->isValid()) {
+            $newUrl = $form->get(SettingsRegistry::KEY_SIGNATURE_URL)->getData();
+            $currentUrl = $provider->getString($section, SettingsRegistry::KEY_SIGNATURE_URL);
+            $newOrigin = $this->urlOrigin(is_string($newUrl) ? $newUrl : null);
+            $originChanged = $newOrigin !== null && $this->urlOrigin($currentUrl) !== $newOrigin;
+
+            // Never send an existing token to a different server origin.
+            if ($originChanged && $provider->isSet($section, SettingsRegistry::KEY_SIGNATURE_TOKEN) && $newToken === '') {
+                $form->get('newToken')->addError(new FormError($translator->trans('settings.signature.error.token_required_for_url')));
+            }
+        }
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $manager->setManyWithSecret(
+                $section,
+                $form->getData(),
+                SettingsRegistry::KEY_SIGNATURE_TOKEN,
+                $newToken !== '' ? $newToken : null,
+            );
+
+            $this->addFlash('success', 'flash.settings.signature.saved');
+
+            return $this->redirectToRoute('app_settings_signature');
+        }
+
+        return $this->render('settings/signature.html.twig', [
+            'form' => $form,
+            'has_token' => $provider->isSet($section, SettingsRegistry::KEY_SIGNATURE_TOKEN),
+            'active_section' => 'signature',
+        ]);
+    }
+
     /**
      * Not a setting, but where an administrator looks for it: download
      * everything the workshop has entered, to keep or to take elsewhere.
@@ -245,6 +298,27 @@ final class SettingsController extends AbstractController
             'files' => $attachments->totals(),
             'active_section' => 'export',
         ]);
+    }
+
+    private function urlOrigin(?string $url): ?string
+    {
+        if ($url === null || $url === '') {
+            return null;
+        }
+
+        $parts = parse_url($url);
+        if (!is_array($parts) || !isset($parts['scheme'], $parts['host'])) {
+            return null;
+        }
+
+        $scheme = strtolower((string) $parts['scheme']);
+        $host = strtolower((string) $parts['host']);
+        $port = isset($parts['port']) ? (int) $parts['port'] : null;
+        if (($scheme === 'http' && $port === 80) || ($scheme === 'https' && $port === 443)) {
+            $port = null;
+        }
+
+        return $scheme . '://' . $host . ($port === null ? '' : ':' . $port);
     }
 
     /**

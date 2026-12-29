@@ -192,6 +192,8 @@ flash:
             saved: Document settings saved.
         email:
             saved: Email settings saved.
+        signature:
+            saved: Electronic signature settings saved.
 
 # Clients
 client:
@@ -549,6 +551,9 @@ settings:
         email:
             title: Email / SMTP
             description: Outgoing mail server credentials. Sending is added later.
+        signature:
+            title: Electronic signature
+            description: DocuSeal server and template used for electronic signatures.
         export:
             title: "Data export"
             description: "Download everything your workshop has entered, to keep or to use elsewhere."
@@ -663,6 +668,21 @@ settings:
         error:
             port_invalid: The SMTP port must be between 1 and 65535.
             from_email_invalid: Please enter a valid sender email address.
+    signature:
+        field:
+            url: DocuSeal URL
+            template: Template ID
+            token: API token
+        help:
+            intro: Optional DocuSeal integration. Fill in all three values to enable electronic signatures.
+            url: Base address of the DocuSeal server, without the /api suffix.
+            template: The number at the end of the template address in DocuSeal.
+            token: "In DocuSeal: Settings, then API. Leave empty to keep the stored token unless the server origin changes. New tokens are stored encrypted."
+        token_stored: Token set
+        error:
+            url_invalid: Please enter a valid DocuSeal URL.
+            template_positive: The template ID must be a positive integer.
+            token_required_for_url: Enter the API token again when changing the DocuSeal server origin.
 
 # Statistics
     export:

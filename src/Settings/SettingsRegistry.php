@@ -29,6 +29,7 @@ class SettingsRegistry
     public const SECTION_CURRENCY = 'currency';
     public const SECTION_DOCUMENTS = 'documents';
     public const SECTION_EMAIL = 'email';
+    public const SECTION_SIGNATURE = 'signature';
 
     public const KEY_COMPANY_NAME = 'company_name';
     public const KEY_COMPANY_ID = 'company_id';
@@ -63,6 +64,10 @@ class SettingsRegistry
     public const KEY_SMTP_PASSWORD = 'smtp_password';
     public const KEY_SMTP_FROM_EMAIL = 'smtp_from_email';
     public const KEY_SMTP_FROM_NAME = 'smtp_from_name';
+
+    public const KEY_SIGNATURE_URL = 'url';
+    public const KEY_SIGNATURE_TEMPLATE = 'template_id';
+    public const KEY_SIGNATURE_TOKEN = 'api_token';
 
     /** @var array<string, SettingDefinition> indexed by "section.key" */
     private array $definitions = [];
@@ -401,6 +406,39 @@ class SettingsRegistry
             type: SettingType::String,
             labelKey: 'settings.email.field.from_name',
             sortOrder: 70,
+        );
+
+        // DocuSeal - optional electronic signature provider.
+        yield new SettingDefinition(
+            section: self::SECTION_SIGNATURE,
+            key: self::KEY_SIGNATURE_URL,
+            type: SettingType::Url,
+            labelKey: 'settings.signature.field.url',
+            helpKey: 'settings.signature.help.url',
+            placeholder: 'https://docuseal.example.com',
+            sortOrder: 10,
+            // UrlType alone performs no server-side validation. Local installations may use a host without a TLD.
+            constraints: [
+                new Assert\Url(requireTld: false, message: 'settings.signature.error.url_invalid'),
+                new Assert\Regex(pattern: '/[?#]/', match: false, message: 'settings.signature.error.url_invalid'),
+            ],
+        );
+        yield new SettingDefinition(
+            section: self::SECTION_SIGNATURE,
+            key: self::KEY_SIGNATURE_TEMPLATE,
+            type: SettingType::Integer,
+            labelKey: 'settings.signature.field.template',
+            helpKey: 'settings.signature.help.template',
+            sortOrder: 20,
+            constraints: [new Assert\Positive(message: 'settings.signature.error.template_positive')],
+        );
+        yield new SettingDefinition(
+            section: self::SECTION_SIGNATURE,
+            key: self::KEY_SIGNATURE_TOKEN,
+            type: SettingType::Secret,
+            labelKey: 'settings.signature.field.token',
+            helpKey: 'settings.signature.help.token',
+            sortOrder: 30,
         );
     }
 }

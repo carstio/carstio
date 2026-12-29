@@ -40,6 +40,10 @@ settings:
         error:
             mileage_unit_invalid: Veuillez choisir une unité de kilométrage prise en charge.
             timezone_invalid: Veuillez saisir un fuseau horaire IANA valide.
+    signature:
+        error:
+            url_invalid: Veuillez saisir une URL DocuSeal valide.
+            template_positive: Le numéro du modèle doit être un entier positif.
     tax:
         error:
             max: Le taux de taxe par défaut ne peut pas dépasser 100 %.

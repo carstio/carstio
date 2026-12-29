@@ -45,22 +45,34 @@ class SettingsManager
 
     /**
      * Bulk-saves a section. The submitted array maps registry keys to
-     * values. Missing keys are left untouched (this is what makes the
-     * "leave SMTP password empty to keep" behaviour work in the form).
+     * values. Missing keys are left untouched.
      *
      * @param array<string, mixed> $values
      */
     public function setMany(string $section, array $values): void
     {
-        foreach ($values as $key => $value) {
-            $definition = $this->registry->get($section, $key);
-            // Secret values are write-only via setSecret(); skip them here
-            // so callers cannot accidentally clear ciphertext by passing a
-            // fresh form array that happens to contain the secret key.
-            if ($definition->isSecret()) {
-                continue;
-            }
-            $this->writeOne($definition, $value);
+        $this->writeMany($section, $values);
+        $this->entityManager->flush();
+        $this->provider->clearCache();
+    }
+
+    /**
+     * Bulk-saves a section and optionally replaces one secret in the same flush.
+     * A null or empty plaintext leaves the existing secret untouched.
+     *
+     * @param array<string, mixed> $values
+     */
+    public function setManyWithSecret(string $section, array $values, string $key, ?string $plaintext): void
+    {
+        $definition = $this->registry->get($section, $key);
+        if (!$definition->isSecret()) {
+            throw new \LogicException(sprintf('Setting "%s" is not declared as a secret.', $definition->id()));
+        }
+
+        $this->writeMany($section, $values);
+        if ($plaintext !== null && $plaintext !== '') {
+            $cipher = $this->passwordEncrypter->encrypt($plaintext);
+            $this->writeRaw($definition, $cipher);
         }
 
         $this->entityManager->flush();
@@ -98,6 +110,19 @@ class SettingsManager
         $this->writeRaw($definition, $cipher);
         $this->entityManager->flush();
         $this->provider->clearCache();
+    }
+
+    /** @param array<string, mixed> $values */
+    private function writeMany(string $section, array $values): void
+    {
+        foreach ($values as $key => $value) {
+            $definition = $this->registry->get($section, $key);
+            // Secret values are write-only via setSecret() or setManyWithSecret().
+            if ($definition->isSecret()) {
+                continue;
+            }
+            $this->writeOne($definition, $value);
+        }
     }
 
     private function writeOne(SettingDefinition $definition, mixed $value): void

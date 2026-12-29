@@ -40,6 +40,10 @@ settings:
         error:
             mileage_unit_invalid: Bitte eine unterstützte Maßeinheit auswählen.
             timezone_invalid: Bitte eine gültige IANA-Zeitzone eingeben.
+    signature:
+        error:
+            url_invalid: Bitte eine gültige DocuSeal-URL eingeben.
+            template_positive: Die Vorlagen-ID muss eine positive ganze Zahl sein.
     tax:
         error:
             max: Der Standard-Steuersatz darf 100 % nicht überschreiten.

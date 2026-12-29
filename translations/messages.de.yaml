@@ -191,6 +191,8 @@ flash:
             saved: Dokumenteinstellungen gespeichert.
         email:
             saved: E-Mail-Einstellungen gespeichert.
+        signature:
+            saved: Einstellungen für die elektronische Signatur gespeichert.
 
 # Clients
 client:
@@ -548,6 +550,9 @@ settings:
         email:
             title: E-Mail / SMTP
             description: Zugangsdaten für ausgehenden Mailserver. Versand wird später ergänzt.
+        signature:
+            title: Elektronische Signatur
+            description: DocuSeal-Server und Vorlage für elektronische Signaturen.
         export:
             title: "Datenexport"
             description: "Laden Sie alles herunter, was Ihre Werkstatt erfasst hat, zum Aufbewahren oder zur Verwendung an anderer Stelle."
@@ -662,6 +667,21 @@ settings:
         error:
             port_invalid: Der SMTP-Port muss zwischen 1 und 65535 liegen.
             from_email_invalid: Bitte eine gültige Absender-E-Mail-Adresse eingeben.
+    signature:
+        field:
+            url: DocuSeal-Adresse
+            template: Vorlagen-ID
+            token: API-Token
+        help:
+            intro: Optionale DocuSeal-Integration. Füllen Sie alle drei Felder aus, um die elektronische Signatur zu aktivieren.
+            url: Basisadresse des DocuSeal-Servers ohne den Zusatz /api.
+            template: Die Nummer am Ende der Vorlagenadresse in DocuSeal.
+            token: "In DocuSeal: Einstellungen, dann API. Leer lassen, um den gespeicherten Schlüssel beizubehalten, außer wenn sich der Server-Ursprung ändert. Neue Schlüssel werden verschlüsselt gespeichert."
+        token_stored: Schlüssel gespeichert
+        error:
+            url_invalid: Bitte eine gültige DocuSeal-URL eingeben.
+            template_positive: Die Vorlagen-ID muss eine positive ganze Zahl sein.
+            token_required_for_url: Geben Sie das API-Token erneut ein, wenn Sie den Ursprung des DocuSeal-Servers ändern.
 
 # Statistics
     export:

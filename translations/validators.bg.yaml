@@ -40,6 +40,10 @@ settings:
         error:
             mileage_unit_invalid: Моля, изберете поддържана мерна единица за пробег.
             timezone_invalid: Моля, въведете валидна IANA часова зона.
+    signature:
+        error:
+            url_invalid: Моля, въведете валиден URL адрес на DocuSeal.
+            template_positive: ID на шаблона трябва да е положително цяло число.
     tax:
         error:
             max: Стандартната данъчна ставка не може да надвишава 100%.

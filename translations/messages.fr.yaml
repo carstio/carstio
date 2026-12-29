@@ -191,6 +191,8 @@ flash:
             saved: Paramètres des documents enregistrés.
         email:
             saved: Paramètres e-mail enregistrés.
+        signature:
+            saved: Paramètres de signature électronique enregistrés.
 
 # Clients
 client:
@@ -548,6 +550,9 @@ settings:
         email:
             title: E-mail / SMTP
             description: Identifiants du serveur de messagerie sortant. L'envoi sera ajouté plus tard.
+        signature:
+            title: Signature électronique
+            description: Serveur DocuSeal et modèle utilisés pour les signatures électroniques.
         export:
             title: "Export des données"
             description: "Téléchargez tout ce que votre atelier a saisi, pour le conserver ou l'utiliser ailleurs."
@@ -662,6 +667,21 @@ settings:
         error:
             port_invalid: Le port SMTP doit être compris entre 1 et 65535.
             from_email_invalid: Veuillez saisir une adresse e-mail d'expéditeur valide.
+    signature:
+        field:
+            url: Adresse de DocuSeal
+            template: Numéro du modèle
+            token: Clé API
+        help:
+            intro: Intégration DocuSeal optionnelle. Renseignez les trois valeurs pour activer la signature électronique.
+            url: Adresse de base du serveur DocuSeal, sans le suffixe /api.
+            template: Le nombre à la fin de l’adresse du modèle dans DocuSeal.
+            token: "Dans DocuSeal : Paramètres, puis API. Laissez vide pour conserver la clé enregistrée, sauf si l’origine du serveur change. Les nouvelles clés sont stockées chiffrées."
+        token_stored: Clé enregistrée
+        error:
+            url_invalid: Veuillez saisir une URL DocuSeal valide.
+            template_positive: Le numéro du modèle doit être un entier positif.
+            token_required_for_url: Saisissez à nouveau la clé API lorsque vous changez l’origine du serveur DocuSeal.
 
 # Statistics
     export:

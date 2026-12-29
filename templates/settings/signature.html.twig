@@ -1,0 +1,27 @@
+{% extends 'settings/_layout.html.twig' %}
+{% import '_macros/icon.html.twig' as icon %}
+
+{% block settings_content %}
+    {{ form_start(form, {attr: {autocomplete: 'off'}}) }}
+        <div class="section-card">
+            <div class="section-card-header">
+                <h2 class="section-card-title">{{ 'settings.section.signature.title'|trans }}</h2>
+                {% if has_token %}
+                    <span class="status-badge status-badge--neutral">{{ 'settings.signature.token_stored'|trans }}</span>
+                {% endif %}
+            </div>
+            <div class="form-section">
+                <p class="form-section-help">{{ 'settings.signature.help.intro'|trans }}</p>
+                <div class="row g-3">
+                    <div class="col-md-8">{{ form_row(form.url) }}</div>
+                    <div class="col-md-4">{{ form_row(form.template_id) }}</div>
+                </div>
+                {{ form_row(form.newToken) }}
+            </div>
+            <div class="form-footer">
+                <a href="{{ path('app_settings_signature') }}" class="btn btn-outline-secondary">{{ 'action.cancel'|trans }}</a>
+                <button type="submit" class="btn btn-primary">{{ icon.render('check') }}<span>{{ 'action.save'|trans }}</span></button>
+            </div>
+        </div>
+    {{ form_end(form) }}
+{% endblock %}

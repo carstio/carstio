@@ -191,6 +191,8 @@ flash:
             saved: Ajustes de documentos guardados.
         email:
             saved: Ajustes de correo guardados.
+        signature:
+            saved: Ajustes de firma electrónica guardados.
 
 # Clients
 client:
@@ -548,6 +550,9 @@ settings:
         email:
             title: Correo / SMTP
             description: Credenciales del servidor de correo saliente. El envío se añadirá más adelante.
+        signature:
+            title: Firma electrónica
+            description: Servidor y plantilla de DocuSeal utilizados para las firmas electrónicas.
         export:
             title: "Exportación de datos"
             description: "Descargue todo lo que su taller ha introducido, para conservarlo o usarlo en otro lugar."
@@ -662,6 +667,21 @@ settings:
         error:
             port_invalid: El puerto SMTP debe estar entre 1 y 65535.
             from_email_invalid: Introduzca un correo de remitente válido.
+    signature:
+        field:
+            url: Dirección de DocuSeal
+            template: ID de la plantilla
+            token: Token de API
+        help:
+            intro: Integración opcional de DocuSeal. Complete los tres valores para activar la firma electrónica.
+            url: Dirección base del servidor DocuSeal, sin el sufijo /api.
+            template: El número al final de la dirección de la plantilla en DocuSeal.
+            token: "En DocuSeal: Configuración, luego API. Déjelo vacío para conservar la clave guardada, salvo si cambia el origen del servidor. Las nuevas claves se almacenan cifradas."
+        token_stored: Clave guardada
+        error:
+            url_invalid: Introduzca una URL de DocuSeal válida.
+            template_positive: El ID de la plantilla debe ser un número entero positivo.
+            token_required_for_url: Introduzca de nuevo el token de API al cambiar el origen del servidor DocuSeal.
 
 # Statistics
     export:
