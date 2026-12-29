@@ -1,0 +1,26 @@
+[Unit]
+Description=Carstio privileged VPN setup helper
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+Environment=CARSTIO_VPN_SCRIPT=/usr/local/libexec/carstio-vpn/carstio-vpn.sh
+Environment=CARSTIO_VPN_ENV_FILE=/opt/carstio/.env.local
+Environment=CARSTIO_VPN_UID=1000
+Environment=CARSTIO_VPN_GID=45678
+ExecStart=/usr/bin/python3 /usr/local/libexec/carstio-vpn/carstio_vpn_helper.py
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

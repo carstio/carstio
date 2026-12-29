@@ -192,6 +192,12 @@ flash:
         email:
             saved: Ajustes de correo guardados.
 
+        android:
+            created: "Túnel VPN Android creado. Escanee el código QR una vez con WireGuard."
+            helper_error: "El asistente VPN del host no pudo completar la solicitud. Revise su registro e inténtelo de nuevo."
+            removed: "Túnel VPN Android eliminado. No se modificó el reenvío de puertos del router."
+            remove_confirmation: "Confirme la eliminación del túnel y utilice un token CSRF válido."
+
 # Clients
 client:
     index:
@@ -548,6 +554,9 @@ settings:
         email:
             title: Correo / SMTP
             description: Credenciales del servidor de correo saliente. El envío se añadirá más adelante.
+        android:
+            title: "Conexión Android"
+            description: "APK, código fuente y acceso WireGuard a este servidor Carstio."
         export:
             title: "Exportación de datos"
             description: "Descargue todo lo que su taller ha introducido, para conservarlo o usarlo en otro lugar."
@@ -662,6 +671,45 @@ settings:
         error:
             port_invalid: El puerto SMTP debe estar entre 1 y 65535.
             from_email_invalid: Introduzca un correo de remitente válido.
+
+    android:
+        group:
+            connection: "Asistente VPN del host"
+            downloads: "Aplicación Android"
+            wireguard: "Configuración de WireGuard"
+            remove: "Eliminar el túnel VPN"
+        status:
+            configured: "Túnel configurado"
+            ready: "Asistente listo"
+            unavailable: "Asistente no instalado"
+        field:
+            endpoint: "Dirección pública del router"
+        help:
+            assistant: "El botón solicita al asistente privilegiado del host que cree el túnel y sus reglas de firewall. Permanece desactivado hasta que ese asistente esté instalado."
+            unavailable: "Instale y active carstio-vpn-helper.service en el host y después inicie Carstio con compose.vpn.yaml. Puede descargar la aplicación y seguir la guía manual."
+            endpoint: "IPv4 pública o nombre DNS del router, sin https://, puerto ni ruta. El router debe reenviar UDP 51820 a este PC."
+            qr: "Escanee esta imagen una vez con WireGuard en el teléfono. Contiene una clave privada: no la comparta. Carstio no la almacena y no podrá mostrarla de nuevo después de esta respuesta."
+            apk_missing: "No se ha compilado ningún APK en este servidor. Compílelo con"
+            install_wireguard: "Instale la aplicación oficial WireGuard en el teléfono desde https://www.wireguard.com/install/."
+            remote_control: "En WireGuard, active Permitir aplicaciones de control remoto en Ajustes avanzados para que el botón Android pueda activar o desactivar el túnel llamado carstio."
+            scan_qr: "Cree el túnel arriba y escanee el código QR una vez en WireGuard. La clave privada del teléfono solo aparece en esa respuesta."
+            router: "En el router, reenvíe el puerto UDP 51820 a este PC. Carstio no puede crear ni eliminar ese reenvío."
+            open_app: "Instale el APK, permita esta fuente si Android lo solicita y abra Carstio para usar el botón Túnel."
+            split_tunnel: "Este es un túnel dividido: el teléfono solo puede alcanzar este PC en 10.13.13.1:8767. El resto del tráfico no usa WireGuard. El relé del host reenvía el puerto 8767 a Carstio en 127.0.0.1:8080."
+            rekey: "Esta acción reemplaza el túnel y las claves del teléfono. La configuración anterior de WireGuard dejará de funcionar; escanee el nuevo código QR una vez. Úsela si la respuesta anterior se interrumpió."
+            remove_confirm: "Entiendo que esto detiene el túnel y elimina solo los archivos y reglas de firewall propiedad de Carstio. El reenvío del router no cambia."
+        qr_title: "Código QR de WireGuard"
+        qr_alt: "Código QR con la configuración WireGuard del teléfono"
+        action:
+            create: "Crear túnel y mostrar código QR"
+            rekey: "Reemplazar túnel y mostrar nuevo código QR"
+            apk: "Descargar el APK Android"
+            source: "Descargar el código fuente Android"
+            guide: "Leer la guía completa de Android y WireGuard"
+            remove: "Eliminar el túnel"
+        error:
+            endpoint_required: "Introduzca la dirección pública del router."
+            endpoint_invalid: "Introduzca una IPv4 o un nombre DNS válido, sin protocolo, puerto ni ruta."
 
 # Statistics
     export:

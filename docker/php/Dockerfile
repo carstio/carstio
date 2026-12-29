@@ -64,6 +64,12 @@ RUN set -eux; \
 # Composer (latest stable).
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
+# Descriptor-based reader used for admin downloads from the read-write bind mount.
+# openat + O_NOFOLLOW prevents path-check/read races and symlink disclosure.
+COPY docker/carstio_safe_read.c /tmp/carstio_safe_read.c
+RUN cc -O2 -Wall -Wextra -Werror /tmp/carstio_safe_read.c -o /usr/local/bin/carstio-safe-read \
+    && rm /tmp/carstio_safe_read.c
+
 # Production-friendly opcache + a generous upload limit for attachment uploads.
 RUN { \
         echo 'opcache.memory_consumption=192'; \

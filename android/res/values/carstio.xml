@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- URL de Carstio, lue par MainActivity via R.string.carstio_url.
+         Si l'hôte (ou le port) change, modifier AUSSI le <domain> de
+         res/xml/network_security_config.xml, qui autorise le HTTP en clair pour ce
+         seul hôte : les deux fichiers doivent toujours désigner le même hôte. -->
+    <string name="carstio_url">http://10.13.13.1:8767/</string>
+</resources>

@@ -192,6 +192,12 @@ flash:
         email:
             saved: E-Mail-Einstellungen gespeichert.
 
+        android:
+            created: "Android-VPN-Tunnel erstellt. Scannen Sie den QR-Code einmal mit WireGuard."
+            helper_error: "Der VPN-Assistent des Hosts konnte die Anfrage nicht abschließen. Prüfen Sie sein Journal und versuchen Sie es erneut."
+            removed: "Android-VPN-Tunnel entfernt. Die Portweiterleitung des Routers wurde nicht geändert."
+            remove_confirmation: "Bestätigen Sie die Tunnelentfernung und verwenden Sie ein gültiges CSRF-Token."
+
 # Clients
 client:
     index:
@@ -548,6 +554,9 @@ settings:
         email:
             title: E-Mail / SMTP
             description: Zugangsdaten für ausgehenden Mailserver. Versand wird später ergänzt.
+        android:
+            title: "Android-Verbindung"
+            description: "APK, Quellcode und WireGuard-Zugang zu diesem Carstio-Server."
         export:
             title: "Datenexport"
             description: "Laden Sie alles herunter, was Ihre Werkstatt erfasst hat, zum Aufbewahren oder zur Verwendung an anderer Stelle."
@@ -662,6 +671,45 @@ settings:
         error:
             port_invalid: Der SMTP-Port muss zwischen 1 und 65535 liegen.
             from_email_invalid: Bitte eine gültige Absender-E-Mail-Adresse eingeben.
+
+    android:
+        group:
+            connection: "VPN-Assistent des Hosts"
+            downloads: "Android-Anwendung"
+            wireguard: "WireGuard-Einrichtung"
+            remove: "VPN-Tunnel entfernen"
+        status:
+            configured: "Tunnel konfiguriert"
+            ready: "Assistent bereit"
+            unavailable: "Assistent nicht installiert"
+        field:
+            endpoint: "Öffentliche Router-Adresse"
+        help:
+            assistant: "Die Schaltfläche bittet den privilegierten Assistenten des Hosts, den Tunnel und seine Firewall-Regeln zu erstellen. Sie bleibt deaktiviert, bis dieser Assistent installiert ist."
+            unavailable: "Installieren und aktivieren Sie carstio-vpn-helper.service auf dem Host und starten Sie Carstio mit compose.vpn.yaml. APK und manuelle Anleitung bleiben verfügbar."
+            endpoint: "Öffentliche IPv4-Adresse oder DNS-Name des Routers, ohne https://, Port oder Pfad. Der Router muss UDP 51820 an diesen PC weiterleiten."
+            qr: "Scannen Sie dieses Bild einmal mit WireGuard auf dem Telefon. Es enthält einen privaten Schlüssel: nicht weitergeben. Carstio speichert ihn nicht und kann ihn nach dieser Antwort nicht erneut anzeigen."
+            apk_missing: "Auf diesem Server wurde kein APK erstellt. Erstellen Sie es mit"
+            install_wireguard: "Installieren Sie die offizielle WireGuard-App auf dem Telefon von https://www.wireguard.com/install/."
+            remote_control: "Aktivieren Sie in WireGuard unter Erweiterte Einstellungen die Option Remote-Control-Apps zulassen, damit die Android-Schaltfläche den Tunnel carstio aktivieren oder deaktivieren kann."
+            scan_qr: "Erstellen Sie oben den Tunnel und scannen Sie den QR-Code einmal in WireGuard. Der private Telefonschlüssel erscheint nur in dieser Antwort."
+            router: "Leiten Sie auf dem Router den UDP-Port 51820 an diesen PC weiter. Carstio kann diese Weiterleitung nicht erstellen oder entfernen."
+            open_app: "Installieren Sie das APK, erlauben Sie diese Quelle, falls Android danach fragt, und öffnen Sie Carstio über die Schaltfläche Tunnel."
+            split_tunnel: "Dies ist ein Split-Tunnel: Das Telefon erreicht nur diesen PC unter 10.13.13.1:8767. Anderer Telefonverkehr nutzt WireGuard nicht. Das Host-Relais leitet Port 8767 an Carstio auf 127.0.0.1:8080 weiter."
+            rekey: "Diese Aktion ersetzt den Tunnel und die Telefon-Schlüssel. Die alte WireGuard-Konfiguration funktioniert nicht mehr; scannen Sie den neuen QR-Code einmal. Verwenden Sie sie, wenn die vorherige Antwort unterbrochen wurde."
+            remove_confirm: "Ich verstehe, dass dabei der Tunnel stoppt und nur Carstio-eigene Host-Dateien und Firewall-Regeln entfernt werden. Die Router-Weiterleitung bleibt unverändert."
+        qr_title: "WireGuard-QR-Code"
+        qr_alt: "QR-Code mit der WireGuard-Konfiguration des Telefons"
+        action:
+            create: "Tunnel erstellen und QR-Code anzeigen"
+            rekey: "Tunnel ersetzen und neuen QR-Code anzeigen"
+            apk: "Android-APK herunterladen"
+            source: "Android-Quellcode herunterladen"
+            guide: "Vollständige Android- und WireGuard-Anleitung lesen"
+            remove: "Tunnel entfernen"
+        error:
+            endpoint_required: "Geben Sie die öffentliche Router-Adresse ein."
+            endpoint_invalid: "Geben Sie eine gültige IPv4-Adresse oder einen DNS-Namen ohne Protokoll, Port oder Pfad ein."
 
 # Statistics
     export:

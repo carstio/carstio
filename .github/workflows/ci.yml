@@ -51,6 +51,7 @@ jobs:
 
     env:
       DATABASE_URL: ${{ matrix.database.url }}
+      CARSTIO_SAFE_READ_BIN: ${{ runner.temp }}/carstio-safe-read
 
     steps:
       - uses: actions/checkout@v4
@@ -103,5 +104,16 @@ jobs:
       - name: Load fixtures
         run: php bin/console --env=test doctrine:fixtures:load --no-interaction
 
+      - name: Build and test the safe download reader
+        run: |
+          cc -O2 -Wall -Wextra -Werror docker/carstio_safe_read.c -o "$CARSTIO_SAFE_READ_BIN"
+          bash tests/safe_read_test.sh
+
       - name: Run test suite
         run: ./bin/phpunit
+
+      - name: Test privileged host helpers
+        run: |
+          for file in docker/carstio-vpn.sh android/construire.sh; do bash -n "$file"; done
+          python3 -m py_compile docker/carstio_vpn_env.py docker/carstio_vpn_firewall.py docker/carstio_vpn_helper.py
+          python3 -m unittest discover -s tests/Python -v

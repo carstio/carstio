@@ -42,3 +42,23 @@ Thumbs.db
 # Local AI tooling configuration; not part of the published project.
 /.claude/
 /CLAUDE.md
+
+# Android build/signing material and local VPN configuration.
+/android/*.apk
+/android/*.idsig
+/android/*.jks
+/android/*.keystore
+/android/*.key
+/android/*.pem
+/android/*.p12
+/android/*.pfx
+/android/*.conf
+/android/mot-de-passe
+/android/keystore.properties
+/android/.env
+/android/.env.*
+/android/*qr*.png
+
+# Python bytecode from the host-helper tests.
+__pycache__/
+*.py[cod]

@@ -10,7 +10,9 @@ services:
 
   web:
     ports:
-      - "${WEB_PORT:-8080}:80"
+      # Preserve Compose's default publishing. Set WEB_BIND=127.0.0.1 when
+      # only a local reverse proxy or the VPN relay should reach Carstio.
+      - "${WEB_BIND:-0.0.0.0}:${WEB_PORT:-8080}:80"
 
   ###> symfony/mailer ###
   mailer:

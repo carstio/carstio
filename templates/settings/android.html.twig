@@ -1,0 +1,90 @@
+{% extends 'settings/_layout.html.twig' %}
+{% import '_macros/icon.html.twig' as icon %}
+
+{% block settings_content %}
+    <div class="section-card">
+        <div class="section-card-header">
+            <h2 class="section-card-title">{{ 'settings.android.group.connection'|trans }}</h2>
+            {% if status.available %}
+                <span class="status-badge status-badge--neutral">{{ (status.configured ? 'settings.android.status.configured' : 'settings.android.status.ready')|trans }}</span>
+            {% else %}
+                <span class="status-badge status-badge--neutral">{{ 'settings.android.status.unavailable'|trans }}</span>
+            {% endif %}
+        </div>
+        <div class="form-section">
+            <p class="form-section-help">{{ 'settings.android.help.assistant'|trans }}</p>
+            {{ form_start(form) }}
+                {{ form_row(form.endpoint) }}
+                {% if status.configured %}
+                    <p class="form-section-help">{{ 'settings.android.help.rekey'|trans }}</p>
+                {% endif %}
+                <button type="submit" class="btn btn-primary" {{ not status.available ? 'disabled' }}>
+                    {{ icon.render('check') }}<span>{{ (status.configured ? 'settings.android.action.rekey' : 'settings.android.action.create')|trans }}</span>
+                </button>
+            {{ form_end(form) }}
+            {% if not status.available %}
+                <p class="form-section-help">{{ 'settings.android.help.unavailable'|trans }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if qr_png %}
+        <div class="section-card">
+            <div class="section-card-header">
+                <h2 class="section-card-title">{{ 'settings.android.qr_title'|trans }}</h2>
+            </div>
+            <div class="form-section">
+                <p class="form-section-help">{{ 'settings.android.help.qr'|trans }}</p>
+                <img src="data:image/png;base64,{{ qr_png }}" alt="{{ 'settings.android.qr_alt'|trans }}" style="max-width: 320px; width: 100%; height: auto;">
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="section-card">
+        <div class="section-card-header">
+            <h2 class="section-card-title">{{ 'settings.android.group.downloads'|trans }}</h2>
+        </div>
+        <div class="form-section">
+            <p><a class="btn btn-outline-secondary {{ not apk_available ? 'disabled' }}" href="{{ path('app_settings_android_apk') }}">{{ 'settings.android.action.apk'|trans }}</a></p>
+            {% if not apk_available %}
+                <p class="form-section-help">{{ 'settings.android.help.apk_missing'|trans }} <code>./android/construire.sh</code></p>
+            {% endif %}
+            {% if source_available %}
+                <p><a class="btn btn-outline-secondary" href="{{ path('app_settings_android_source') }}">{{ 'settings.android.action.source'|trans }}</a></p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="section-card">
+        <div class="section-card-header">
+            <h2 class="section-card-title">{{ 'settings.android.group.wireguard'|trans }}</h2>
+        </div>
+        <div class="form-section">
+            <ol>
+                <li>{{ 'settings.android.help.install_wireguard'|trans }}</li>
+                <li>{{ 'settings.android.help.remote_control'|trans }}</li>
+                <li>{{ 'settings.android.help.scan_qr'|trans }}</li>
+                <li>{{ 'settings.android.help.router'|trans }}</li>
+                <li>{{ 'settings.android.help.open_app'|trans }}</li>
+            </ol>
+            <p class="form-section-help">{{ 'settings.android.help.split_tunnel'|trans }}</p>
+            <p><a href="https://github.com/carstio/carstio/blob/master/docs/android-wireguard.md">{{ 'settings.android.action.guide'|trans }}</a></p>
+        </div>
+    </div>
+
+    {% if status.configured %}
+        <div class="section-card">
+            <div class="section-card-header">
+                <h2 class="section-card-title">{{ 'settings.android.group.remove'|trans }}</h2>
+            </div>
+            <form method="post" action="{{ path('app_settings_android_remove') }}" class="form-section">
+                <input type="hidden" name="_token" value="{{ csrf_token('remove-android-vpn') }}">
+                <label class="form-check">
+                    <input type="checkbox" class="form-check-input" name="confirm" value="yes" required>
+                    <span class="form-check-label">{{ 'settings.android.help.remove_confirm'|trans }}</span>
+                </label>
+                <button type="submit" class="btn btn-danger">{{ 'settings.android.action.remove'|trans }}</button>
+            </form>
+        </div>
+    {% endif %}
+{% endblock %}

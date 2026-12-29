@@ -31,8 +31,10 @@ README.md
 LICENSE
 CLAUDE.md
 
-# Docker files themselves do not need to be inside the image
-docker/
+# Docker files themselves do not need to be inside the image, except the
+# safe-reader source compiled by docker/php/Dockerfile.
+docker/*
+!docker/carstio_safe_read.c
 compose.yaml
 compose.override.yaml
 .dockerignore

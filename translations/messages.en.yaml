@@ -193,6 +193,12 @@ flash:
         email:
             saved: Email settings saved.
 
+        android:
+            created: "Android VPN tunnel created. Scan the QR code once with WireGuard."
+            helper_error: "The host VPN assistant could not complete the request. Check the host journal and try again."
+            removed: "Android VPN tunnel removed. Router port forwarding was not changed."
+            remove_confirmation: "Confirm tunnel removal and use a valid CSRF token."
+
 # Clients
 client:
     index:
@@ -549,6 +555,9 @@ settings:
         email:
             title: Email / SMTP
             description: Outgoing mail server credentials. Sending is added later.
+        android:
+            title: "Android connection"
+            description: "APK, source code and WireGuard access to this Carstio server."
         export:
             title: "Data export"
             description: "Download everything your workshop has entered, to keep or to use elsewhere."
@@ -663,6 +672,45 @@ settings:
         error:
             port_invalid: The SMTP port must be between 1 and 65535.
             from_email_invalid: Please enter a valid sender email address.
+
+    android:
+        group:
+            connection: "Host VPN assistant"
+            downloads: "Android application"
+            wireguard: "WireGuard setup"
+            remove: "Remove the VPN tunnel"
+        status:
+            configured: "Tunnel configured"
+            ready: "Assistant ready"
+            unavailable: "Assistant not installed"
+        field:
+            endpoint: "Public router address"
+        help:
+            assistant: "The button asks the privileged assistant on the host to create the tunnel and its firewall rules. It stays disabled until that assistant is installed."
+            unavailable: "Install and enable carstio-vpn-helper.service on the host, then start Carstio with compose.vpn.yaml. You can still download the app and follow the manual guide."
+            endpoint: "Public IPv4 address or DNS name of the router, without https://, port or path. The router must forward UDP 51820 to this PC."
+            qr: "Scan this image once with WireGuard on the phone. It contains a private key: do not share it. It is not stored by Carstio and cannot be displayed again after this response."
+            apk_missing: "No APK has been built on this server. Build it with"
+            install_wireguard: "Install the official WireGuard app on the phone from https://www.wireguard.com/install/."
+            remote_control: "In WireGuard, enable Allow remote control apps under Advanced settings so the Android button can activate or deactivate the tunnel named carstio."
+            scan_qr: "Create the tunnel above, then scan the QR code once in WireGuard. The phone private key is shown only in that response."
+            router: "On the router, forward UDP port 51820 to this PC. Carstio cannot change or remove that forwarding."
+            open_app: "Install the APK, allow installation from this source if Android asks, then open Carstio and use the Tunnel button."
+            split_tunnel: "This is a split tunnel: the phone can reach only this PC at 10.13.13.1:8767. Other phone traffic does not use WireGuard. The host relay forwards port 8767 to Carstio on 127.0.0.1:8080."
+            rekey: "This replaces the existing tunnel and phone keys. The old WireGuard configuration will stop working; scan the new QR code once. Use this if the previous response was interrupted."
+            remove_confirm: "I understand that this stops the tunnel and removes only the host files and firewall rules owned by Carstio. Router forwarding is not changed."
+        qr_title: "WireGuard QR code"
+        qr_alt: "QR code containing the WireGuard phone configuration"
+        action:
+            create: "Create tunnel and display QR code"
+            rekey: "Replace tunnel and display new QR code"
+            apk: "Download the Android APK"
+            source: "Download Android source code"
+            guide: "Read the complete Android and WireGuard guide"
+            remove: "Remove the tunnel"
+        error:
+            endpoint_required: "Enter the router's public address."
+            endpoint_invalid: "Enter a valid IPv4 address or DNS name, without scheme, port or path."
 
 # Statistics
     export:

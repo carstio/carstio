@@ -1,0 +1,10 @@
+# Optional override, used only after installing carstio-vpn-helper.service.
+# Create the socket first and set CARSTIO_VPN_GID to its authorized group.
+services:
+  app:
+    group_add:
+      - "${CARSTIO_VPN_GID:-45678}"
+    volumes:
+      - type: bind
+        source: /run/carstio-vpn-helper.sock
+        target: /run/carstio-vpn-helper.sock

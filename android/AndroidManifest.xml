@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gabarit traité par construire.sh : les jetons APP_PACKAGE et APP_NAME y sont
+     remplacés par les variables du même nom (défauts org.carstio.android et Carstio).
+     Le paquet Java reste org.carstio.android grâce à l option custom-package de aapt2
+     et aux classes R générées : applicationId et label changent à la construction,
+     sans toucher aux sources Java. APP_NAME ne doit pas contenir de guillemet double.
+     L activité est nommée en entier, car un android:name relatif suivrait le package
+     du manifeste (applicationId) et non le paquet Java. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="__APP_PACKAGE__" android:versionCode="2" android:versionName="1.1">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="com.wireguard.android.permission.CONTROL_TUNNELS" />
+    <queries>
+        <package android:name="com.wireguard.android" />
+    </queries>
+    <!-- HTTP en clair refusé par défaut (base-config) et autorisé seulement pour l'hôte
+         configuré dans res/xml/network_security_config.xml. L'URL elle-même est dans
+         res/values/carstio.xml : modifier ces deux fichiers de ressources ensemble. -->
+    <application android:label="__APP_NAME__" android:icon="@drawable/icone" android:allowBackup="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        <activity android:name="org.carstio.android.MainActivity" android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

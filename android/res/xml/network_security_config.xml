@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HTTP en clair refusé partout (base-config), sauf pour l'hôte de Carstio ci-dessous.
+     Ce <domain> doit correspondre exactement à l'hôte de l'URL définie dans
+     res/values/carstio.xml : modifier les deux fichiers ensemble.
+     Limite connue : les adresses IP littérales dans <domain> ont été mal gérées par
+     certaines versions d'Android. Si le HTTP en clair vers une IP est refusé sur
+     l'appareil cible, préférer un nom d'hôte (DNS local) dans les deux fichiers. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.13.13.1</domain>
+    </domain-config>
+</network-security-config>

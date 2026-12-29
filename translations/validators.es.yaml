@@ -40,6 +40,10 @@ settings:
         error:
             mileage_unit_invalid: Elija una unidad de kilometraje admitida.
             timezone_invalid: Introduzca una zona horaria IANA válida.
+    android:
+        error:
+            endpoint_required: "Introduzca la dirección pública del router."
+            endpoint_invalid: "Introduzca una IPv4 o un nombre DNS válido, sin protocolo, puerto ni ruta."
     tax:
         error:
             max: El tipo impositivo predeterminado no puede superar el 100 %.

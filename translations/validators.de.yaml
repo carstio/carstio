@@ -40,6 +40,10 @@ settings:
         error:
             mileage_unit_invalid: Bitte eine unterstützte Maßeinheit auswählen.
             timezone_invalid: Bitte eine gültige IANA-Zeitzone eingeben.
+    android:
+        error:
+            endpoint_required: "Geben Sie die öffentliche Router-Adresse ein."
+            endpoint_invalid: "Geben Sie eine gültige IPv4-Adresse oder einen DNS-Namen ohne Protokoll, Port oder Pfad ein."
     tax:
         error:
             max: Der Standard-Steuersatz darf 100 % nicht überschreiten.

@@ -40,6 +40,10 @@ settings:
         error:
             mileage_unit_invalid: Veuillez choisir une unité de kilométrage prise en charge.
             timezone_invalid: Veuillez saisir un fuseau horaire IANA valide.
+    android:
+        error:
+            endpoint_required: "Saisissez l’adresse publique de la box."
+            endpoint_invalid: "Saisissez une adresse IPv4 ou un nom DNS valide, sans protocole, port ni chemin."
     tax:
         error:
             max: Le taux de taxe par défaut ne peut pas dépasser 100 %.
