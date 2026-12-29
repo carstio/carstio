@@ -651,7 +651,7 @@ settings:
             from_email: E-mail de l'expéditeur
             from_name: Nom de l'expéditeur
         help:
-            intro: Identifiants SMTP pour les futurs e-mails clients. L'envoi n'est pas encore actif.
+            intro: Identifiants SMTP pour envoyer les devis et les ordres de travail aux clients.
             encryption: Choisissez le mode de chiffrement requis par votre fournisseur.
             password: Laissez vide pour conserver le mot de passe actuel. Les nouvelles valeurs sont stockées chiffrées.
         encryption:
