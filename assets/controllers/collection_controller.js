@@ -37,7 +37,8 @@ export default class extends Controller {
         // and silently drop programmatic .value assignments (the type
         // hidden input would submit empty, crashing the form).
         const wrapper = document.createElement('div');
-        wrapper.classList.add('collection-item', 'mb-3', 'p-3', 'border', 'rounded', 'bg-white', 'position-relative');
+        // Use the same classes as server-rendered rows so new rows follow the active theme.
+        wrapper.classList.add('collection-item');
         wrapper.innerHTML = this.prototypeValue.replace(/__item__/g, index);
 
         const typeInput = wrapper.querySelector('[id$="_type"]');
@@ -63,7 +64,7 @@ export default class extends Controller {
         const removeLabel = document.body?.dataset?.i18nActionRemove || 'Remove';
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
-        removeBtn.className = 'btn btn-sm btn-outline-danger position-absolute top-0 end-0 mt-2 me-2';
+        removeBtn.className = 'collection-item-remove';
         removeBtn.innerHTML = '&times;';
         removeBtn.title = removeLabel;
         removeBtn.setAttribute('aria-label', removeLabel);
